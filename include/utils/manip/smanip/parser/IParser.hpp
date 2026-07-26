@@ -8,13 +8,13 @@
  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝
 
 Edition:
-##  @date 25/07/2026 by @author Tsukini
+##  @date 26/07/2026 by @author Tsukini
 
 File Name:
 ##  @file IParser.hpp
 
 File Description:
-##  Declaration of the interface used for different parser (base64, ...)
+##  Declaration of the interface used for different parser (2etp, ...)
 \**************************************************************/
 
 #ifndef IPARSER_H
@@ -39,6 +39,8 @@ class IParser {
         // For potential need of identification / individual storage
         virtual std::string format(std::string id, T content) = 0;
         virtual T parse(std::string id, std::string s) = 0;
+        virtual bool hasIdOverload(void) const = 0;
+        virtual bool hasNoIdOverload(void) const = 0;
 
         // ------------ Operator ---------- //
         IParser& operator=(const IParser& other) = delete;
