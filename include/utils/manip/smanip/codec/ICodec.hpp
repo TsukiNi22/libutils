@@ -8,7 +8,7 @@
  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝
 
 Edition:
-##  @date 31/07/2026 by @author Tsukini
+##  @date 01/08/2026 by @author Tsukini
 
 File Name:
 ##  @file ICodec.hpp
@@ -31,7 +31,7 @@ namespace utils::smanip::codec { // namespace start
 //----------------------------------------------------------------//
 /* CLASS */
 
-class ICodec: private utils::security::observer::Observer {
+class ICodec: private utils::security::observer::Observer<"ICodec"> {
     public:
         // ---------- Pre-Function -------- //
         // Could also be declared as 'static' but doesn't support polymorphism

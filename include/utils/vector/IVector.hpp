@@ -8,7 +8,7 @@
  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝
 
 Edition:
-##  @date 18/05/2026 by @author Tsukini
+##  @date 01/08/2026 by @author Tsukini
 
 File Name:
 ##  @file IVector.hpp
@@ -24,15 +24,15 @@ File Description:
     /* INCLUDE */
 
     /* type */
-    #include "../security/observer/Observer.hpp"  // utils::security::observer::Observer
-    #include <cstddef>                  // std::size_t
+    #include "../security/observer/Observer.hpp"    // utils::security::observer::Observer
+    #include <cstddef>                              // std::size_t
 
 namespace utils::vector { // namespace start
 //----------------------------------------------------------------//
 /* CLASS */
 
 template<typename T>
-class IVector: private utils::security::observer::Observer {
+class IVector: private utils::security::observer::Observer<"IVector"> {
     public:
         // ---------- Pre-Function -------- //
         virtual T get(std::size_t index) const = 0;
