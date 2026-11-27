@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [pre-release] (empty)
 
+## [v5.1.1-pre] - 2026-11-27
+### Changed
+- `IGpu` (so every gpu handler: `AGpu`, `CudaGpu`, `OpenCLGpu`, `VulkanGpu`, the handler of the C side) and `HybridMemory` carry the `Observer` like the other classes (leak report at the exit)
+
 ## [v5.1.0-pre] - 2026-11-27
 ### Changed
 - **[MAJOR]** The declarations of the C API carry `_nodiscard` on every function that returns (not `utils_fail`, `utils_exception_set` and the logs of the verbose): a status, a handle or a value not read is a compiler warning (`(void)call(...)` to ignore it on purpose)
@@ -441,7 +445,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial version of the utils library with multiple tools (see [README-1.0.0](https://github.com/TsukiNi22/libutils/blob/v1.0.0/README.md) for more details)
 
-[pre-release]: https://github.com/TsukiNi22/libutils/compare/v5.1.0-pre...HEAD
+[pre-release]: https://github.com/TsukiNi22/libutils/compare/v5.1.1-pre...HEAD
+[v5.1.1-pre]: https://github.com/TsukiNi22/libutils/compare/v5.1.0-pre...v5.1.1-pre
 [v5.1.0-pre]: https://github.com/TsukiNi22/libutils/compare/v5.0.0...v5.1.0-pre
 [v5.0.0]: https://github.com/TsukiNi22/libutils/compare/v4.3.1-pre...v5.0.0
 [v4.3.1-pre]: https://github.com/TsukiNi22/libutils/compare/v4.3.0-pre...v4.3.1-pre
