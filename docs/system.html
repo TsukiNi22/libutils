@@ -117,7 +117,7 @@ utils::system::IGpu* make_raw_gpu(const utils::system::MemoryMode mode);
 std::shared_ptr&lt;utils::system::IGpu&gt; make_shared_gpu(const utils::system::MemoryMode mode);
 std::unique_ptr&lt;utils::system::IGpu&gt; make_unique_gpu(const utils::system::MemoryMode mode);
 std::unique_ptr&lt;utils::system::IGpu&gt; make_gpu(const utils::system::MemoryMode mode = utils::system::MemoryMode::Auto);
-template&lt;typename T&gt; class HybridMemory {
+template&lt;typename T&gt; class HybridMemory: private utils::security::observer::Observer&lt;"HybridMemory"&gt; {
     void allocate(const std::size_t size); // free the previous memory then allocate size T (uninitialized)
     void resize(const std::size_t size); // new size, the first min(size, old size) T kept
     void free(void) noexcept; // release the memory (size 0, mode kept)
@@ -205,7 +205,7 @@ class CudaGpu : public utils::system::AGpu {
     ~CudaGpu() noexcept; // release the device objects
 };</code></pre><h3 id="h-system-gpu-igpu-hpp"><code>utils/system/gpu/IGpu.hpp</code></h3><p>Interface of a gpu handler used by the HybridMemory</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::system
 using GpuBuffer = std::uintptr_t; // opaque device buffer of a handler (CUdeviceptr, cl_mem, Vulkan allocation...), 0 = none
-class IGpu {
+class IGpu: private utils::security::observer::Observer&lt;"IGpu"&gt; {
     virtual bool isAvailable(void) const = 0; // backend loaded and a device ready
     virtual utils::system::MemoryMode getMode(void) const = 0; // Cuda | OpenCL | Vulkan | Custom
     virtual std::string getName(void) const = 0; // name of the device ("[None]" when unavailable)
@@ -248,7 +248,7 @@ utils::system::IGpu* make_raw_gpu(const utils::system::MemoryMode mode);
 std::shared_ptr&lt;utils::system::IGpu&gt; make_shared_gpu(const utils::system::MemoryMode mode);
 std::unique_ptr&lt;utils::system::IGpu&gt; make_unique_gpu(const utils::system::MemoryMode mode);
 std::unique_ptr&lt;utils::system::IGpu&gt; make_gpu(const utils::system::MemoryMode mode = utils::system::MemoryMode::Auto);
-template&lt;typename T&gt; class HybridMemory {
+template&lt;typename T&gt; class HybridMemory: private utils::security::observer::Observer&lt;"HybridMemory"&gt; {
     void allocate(const std::size_t size); // free the previous memory then allocate size T (uninitialized)
     void resize(const std::size_t size); // new size, the first min(size, old size) T kept
     void free(void) noexcept; // release the memory (size 0, mode kept)
@@ -336,7 +336,7 @@ class CudaGpu : public utils::system::AGpu {
     ~CudaGpu() noexcept; // release the device objects
 };</code></pre><h3 id="h-system-gpu-igpu-hpp"><code>utils/system/gpu/IGpu.hpp</code></h3><p>Interface of a gpu handler used by the HybridMemory</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::system
 using GpuBuffer = std::uintptr_t; // opaque device buffer of a handler (CUdeviceptr, cl_mem, Vulkan allocation...), 0 = none
-class IGpu {
+class IGpu: private utils::security::observer::Observer&lt;"IGpu"&gt; {
     virtual bool isAvailable(void) const = 0; // backend loaded and a device ready
     virtual utils::system::MemoryMode getMode(void) const = 0; // Cuda | OpenCL | Vulkan | Custom
     virtual std::string getName(void) const = 0; // name of the device ("[None]" when unavailable)

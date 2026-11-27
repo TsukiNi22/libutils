@@ -24,10 +24,11 @@ File Description:
     /* INCLUDE */
 
     /* type */
-    #include "../HybridMemoryDefine.hpp"    // utils::system::MemoryMode
-    #include <cstddef>                      // std::size_t, std::byte
-    #include <cstdint>                      // std::uintptr_t
-    #include <string>                       // std::string
+    #include "../../security/observer/Observer.hpp"   // utils::security::observer::Observer
+    #include "../HybridMemoryDefine.hpp"              // utils::system::MemoryMode
+    #include <cstddef>                                // std::size_t, std::byte
+    #include <cstdint>                                // std::uintptr_t
+    #include <string>                                 // std::string
 
 namespace utils::system { // namespace start
 //----------------------------------------------------------------//
@@ -39,7 +40,7 @@ using GpuBuffer = std::uintptr_t; // opaque device buffer of a handler (CUdevice
 /* CLASS */
 
 // Handler of one gpu backend: a custom one can be given to a HybridMemory (MemoryMode::Custom)
-class IGpu {
+class IGpu: private utils::security::observer::Observer<"IGpu"> {
     public:
         // ---------- Pre-Function -------- //
         /* getter */
