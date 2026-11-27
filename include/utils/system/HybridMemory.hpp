@@ -24,23 +24,24 @@ File Description:
     /* INCLUDE */
 
     /* type */
-    #include "../exception/basic/ErrorException.hpp"    // utils::exception::ErrorException
-    #include "../exception/ExceptionDefine.hpp"         // utils::exception::InternalCode
-    #include "../attribute/Attribute.hpp"               // _hot, _cold, _nodiscard, _unlikely, _likely
-    #include "HybridMemoryDefine.hpp"                   // utils::system::MemoryMode
-    #include "gpu/Gpu.hpp"                              // utils::system::IGpu, utils::system::GpuBuffer
-    #include <type_traits>                              // std::is_trivially_copyable_v
-    #include <algorithm>                                // std::min, std::copy_n, std::fill_n, std::all_of
-    #include <cstddef>                                  // std::size_t, std::byte
-    #include <cstring>                                  // std::memset, std::memcpy
-    #include <limits>                                   // std::numeric_limits
-    #include <memory>                                   // std::shared_ptr, std::unique_ptr, std::make_unique_for_overwrite
-    #include <string>                                   // std::to_string
-    #include <vector>                                   // std::vector
-    #include <array>                                    // std::array
-    #include <span>                                     // std::span
-    #include <new>                                      // std::bad_alloc
-    #include <bit>                                      // std::bit_cast
+    #include "../exception/basic/ErrorException.hpp"   // utils::exception::ErrorException
+    #include "../security/observer/Observer.hpp"       // utils::security::observer::Observer
+    #include "../exception/ExceptionDefine.hpp"        // utils::exception::InternalCode
+    #include "../attribute/Attribute.hpp"              // _hot, _cold, _nodiscard, _unlikely, _likely
+    #include "HybridMemoryDefine.hpp"                  // utils::system::MemoryMode
+    #include "gpu/Gpu.hpp"                             // utils::system::IGpu, utils::system::GpuBuffer
+    #include <type_traits>                             // std::is_trivially_copyable_v
+    #include <algorithm>                               // std::min, std::copy_n, std::fill_n, std::all_of
+    #include <cstddef>                                 // std::size_t, std::byte
+    #include <cstring>                                 // std::memset, std::memcpy
+    #include <limits>                                  // std::numeric_limits
+    #include <memory>                                  // std::shared_ptr, std::unique_ptr, std::make_unique_for_overwrite
+    #include <string>                                  // std::to_string
+    #include <vector>                                  // std::vector
+    #include <array>                                   // std::array
+    #include <span>                                    // std::span
+    #include <new>                                     // std::bad_alloc
+    #include <bit>                                     // std::bit_cast
 
 namespace utils::system { // namespace start
 //----------------------------------------------------------------//
@@ -61,7 +62,7 @@ _cold _nodiscard inline std::unique_ptr<utils::system::IGpu> make_gpu(const util
 
 // Store T on the gpu when one is available (or forced), else in the ram, for future computes on it
 template<typename T>
-class HybridMemory {
+class HybridMemory: private utils::security::observer::Observer<"HybridMemory"> {
     static_assert(std::is_trivially_copyable_v<T>, "T must be trivially copyable (copied to the gpu as bytes)");
 
     private:
