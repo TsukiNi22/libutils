@@ -389,11 +389,12 @@ File Description:
 
 /* Security - Observer */
 #ifdef _Observer
-    // -> Memory leak observers & their notifiers
+    // -> Memory leak observers, their notifiers & creation trace (UTILS_OBSERVER_TRACE=1)
     #include "security/observer/MemoryLeakNotifier.hpp"   // utils::security::observer::MemoryLeakNotifier, INotifier, ANotifier
     #include "security/observer/UnsafeObserver.hpp"       // utils::security::observer::UnsafeObserver<"name">
     #include "security/observer/Instances.hpp"            // utils::security::observer::instances::id_handler, notifiers
     #include "security/observer/Observer.hpp"             // utils::security::observer::Observer<"name">, IObserver, AObserver
+    #include "security/observer/Trace.hpp"                // utils::security::observer::Trace, utils::security::observer::trace::enable, enabled, capture, format
 #endif
 
 /* Security - Encryption */

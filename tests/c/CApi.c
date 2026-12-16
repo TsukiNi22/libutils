@@ -243,6 +243,10 @@ static void test_security(void)
     CHECK(utils_rsa_key_decrypt(key, utils_string_data(encrypted), utils_string_size(encrypted), decrypted) == UTILS_OK);
     CHECK(strcmp(utils_string_data(decrypted), "abc") == 0);
     utils_observer_destroy(observer);
+    utils_observer_trace_enable(true);
+    CHECK(utils_observer_trace_enabled());
+    utils_observer_trace_enable(false);
+    CHECK(!utils_observer_trace_enabled());
     utils_string_destroy(decrypted);
     utils_string_destroy(encrypted);
     utils_rsa_key_destroy(key);

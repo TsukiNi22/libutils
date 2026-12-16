@@ -246,8 +246,8 @@ File Description:
 
 /* Security */
 #if defined(_Encryption) || defined(_Observer)
-    // -> AES & RSA keys, observers of the C side (utils::security)
-    #include "security/CApi.h" // utils_aes_key_*, utils_aes_data_*, utils_rsa_key_*, utils_observer_*
+    // -> AES & RSA keys, observers of the C side & their creation trace (utils::security)
+    #include "security/CApi.h" // utils_aes_key_*, utils_aes_data_*, utils_rsa_key_*, utils_observer_*, utils_observer_trace_*
 #endif
 
 /* System */
