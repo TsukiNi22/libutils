@@ -357,23 +357,6 @@ Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (asan)
 
 Package: libutils-as-pre
-Version: 2.13.22-35
-Maintainer: TsukiNi22
-Installed-Size: 39599
-Depends: libutils-dev-pre (= 2.13.22-35), libutils-dev-as-pre (= 2.13.22-35), libssl3
-Conflicts: libutils-as
-Breaks: libutils-as
-Filename: pool/main/libutils-as-pre-2.13.22-Linux-lib.deb
-Size: 7172004
-MD5sum: 027e9a4cafc3eadd2f6183ba86d51bed
-SHA1: 1f547a6381ee6646b42939a060d46ecc801eb859
-SHA256: b84cc99dd5f5e20d4239e745729a58b1661e80ce16f8d8dbe698c8a345391969
-Section: devel
-Priority: optional
-Homepage: https://github.com/TsukiNi22/libutils
-Description: C++20 utility library (asan)
-
-Package: libutils-as-pre
 Version: 2.14.0-36
 Maintainer: TsukiNi22
 Installed-Size: 39642
@@ -436,6 +419,23 @@ Size: 16599548
 MD5sum: c3e2aa21da42270f4a2d5005e35df378
 SHA1: b20aaf5e7d766a9511bb54aa8da5407091efb7f7
 SHA256: 131a32bde3fae3bd3a2e304e8929cc34dc3b5124de4238b1145bdb81b3cc100d
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (asan)
+
+Package: libutils-as-pre
+Version: 5.2.1-51
+Maintainer: TsukiNi22
+Installed-Size: 102799
+Depends: libutils-dev-pre (= 5.2.1-51), libutils-dev-as-pre (= 5.2.1-51), libssl3
+Conflicts: libutils-as
+Breaks: libutils-as
+Filename: pool/main/libutils-as-pre-5.2.1-Linux-lib.deb
+Size: 16896794
+MD5sum: c8b98f03fd63a71ee6b9b434e7ef7879
+SHA1: a2d904f3014f63d3f534e5b0516b655c4781c336
+SHA256: 070926d5dc4c35cdc45f42d9615740008382f9145d1e703cae4ee9b31de7c3c3
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
@@ -629,24 +629,6 @@ Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (debug)
 
 Package: libutils-db-pre
-Version: 2.13.22-35
-Maintainer: TsukiNi22
-Installed-Size: 32733
-Depends: libutils-dev-pre (= 2.13.22-35), libutils-dev-db-pre (= 2.13.22-35), libssl3
-Suggests: gdb
-Conflicts: libutils-db
-Breaks: libutils-db
-Filename: pool/main/libutils-db-pre-2.13.22-Linux-lib.deb
-Size: 5926872
-MD5sum: 1171e06770cee24c1e371d131a93439f
-SHA1: c744376887f677f0ad059ff758fa3a037a3b8741
-SHA256: fac3caa2c39ee9b8b227e3b055e55275d1aba01553a8e8e572901ca01e78ad7f
-Section: devel
-Priority: optional
-Homepage: https://github.com/TsukiNi22/libutils
-Description: C++20 utility library (debug)
-
-Package: libutils-db-pre
 Version: 2.14.0-36
 Maintainer: TsukiNi22
 Installed-Size: 32742
@@ -713,6 +695,24 @@ Size: 13345550
 MD5sum: df8e77454f8db2afcb3c4f5bf070c850
 SHA1: d2748967bed19b130606c870be47ea6af87c8756
 SHA256: 1eefa9bacc8a4e1f64c69da87ab871a27bd0e3343d13aa524720d3aac12a273e
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (debug)
+
+Package: libutils-db-pre
+Version: 5.2.1-51
+Maintainer: TsukiNi22
+Installed-Size: 80422
+Depends: libutils-dev-pre (= 5.2.1-51), libutils-dev-db-pre (= 5.2.1-51), libssl3
+Suggests: gdb
+Conflicts: libutils-db
+Breaks: libutils-db
+Filename: pool/main/libutils-db-pre-5.2.1-Linux-lib.deb
+Size: 13605532
+MD5sum: b687e06ad5edd1d7e0b3b87c37870ddc
+SHA1: 71a0ead6968cf0b554464d0476c38aebb0f8967c
+SHA256: d50f67dfdaea5d80445fb51bb2c2b77c8d0da3b4f2f60c9d87d9d338df5c7687
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
@@ -1067,22 +1067,6 @@ Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (headers/cmake)
 
 Package: libutils-dev-as-pre
-Version: 2.13.22-35
-Maintainer: TsukiNi22
-Installed-Size: 17
-Conflicts: libutils-dev-as
-Breaks: libutils-dev-as
-Filename: pool/main/libutils-dev-pre-2.13.22-Linux-headers-as.deb
-Size: 1122
-MD5sum: 0bd2645c92f3c2e66cdffdddfcb42aac
-SHA1: 20a40d8709ed49795fad26fdb3d2f74db7a91c77
-SHA256: ee8915ecfce6237e3886a7fe2988d8f90728716fc8248a65183c0e20b379d0cc
-Section: devel
-Priority: optional
-Homepage: https://github.com/TsukiNi22/libutils
-Description: C++20 utility library (headers/cmake)
-
-Package: libutils-dev-as-pre
 Version: 2.14.0-36
 Maintainer: TsukiNi22
 Installed-Size: 17
@@ -1144,6 +1128,23 @@ Size: 1136
 MD5sum: cbb8c9dd5047df8f3544655621556f1a
 SHA1: f19ebbd0485971ec67e8f16b3175a65213714299
 SHA256: 74cdbb499fb369045fcc05dcb080b155a94faa3603cc59097e7d75292b2f3d4d
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (headers/cmake)
+
+Package: libutils-dev-as-pre
+Version: 5.2.1-51
+Maintainer: TsukiNi22
+Installed-Size: 17
+Depends: libssl-dev
+Conflicts: libutils-dev-as
+Breaks: libutils-dev-as
+Filename: pool/main/libutils-dev-pre-5.2.1-Linux-headers-as.deb
+Size: 1136
+MD5sum: 951f77fdb7511a6c858123acc3416fbe
+SHA1: 8362bbee7a8dac723861f0f052e24d3528825372
+SHA256: c96477e99f9371ad0222e09ef3b01dc053d72b08c53f6633a40dcb0c3d0b2d9d
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
@@ -1324,22 +1325,6 @@ Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (headers/cmake)
 
 Package: libutils-dev-db-pre
-Version: 2.13.22-35
-Maintainer: TsukiNi22
-Installed-Size: 17
-Conflicts: libutils-dev-db
-Breaks: libutils-dev-db
-Filename: pool/main/libutils-dev-pre-2.13.22-Linux-headers-db.deb
-Size: 1128
-MD5sum: 277de75cdb0a2a54315fb4be2f199da2
-SHA1: 9cdbe2907bb0a60d7161ec6ebf622b1135b12e54
-SHA256: 00f6c3acf94cca3f3248d317a9636e59af02d17f3616d5cccd1cee2ffbce1162
-Section: devel
-Priority: optional
-Homepage: https://github.com/TsukiNi22/libutils
-Description: C++20 utility library (headers/cmake)
-
-Package: libutils-dev-db-pre
 Version: 2.14.0-36
 Maintainer: TsukiNi22
 Installed-Size: 17
@@ -1401,6 +1386,23 @@ Size: 1136
 MD5sum: 9e5e662e70baf1222b68cb3fec52fd1c
 SHA1: 68f27bfc11c4578db293560e29298f22992b632d
 SHA256: bd459265a7a05723e26e389464eb8479707a9dbde28a3f67618898f1bfbf8dd1
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (headers/cmake)
+
+Package: libutils-dev-db-pre
+Version: 5.2.1-51
+Maintainer: TsukiNi22
+Installed-Size: 17
+Depends: libssl-dev
+Conflicts: libutils-dev-db
+Breaks: libutils-dev-db
+Filename: pool/main/libutils-dev-pre-5.2.1-Linux-headers-db.deb
+Size: 1136
+MD5sum: aab6bea8a648fed19fc80ead0fed3d20
+SHA1: ac670d107b0e6705ae2027c66b71f3b7e88d8004
+SHA256: 06c89f90c00ac005f9f37fb32c0cb56d89f5bda179a05800b9e817078d4bda31
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
@@ -1581,22 +1583,6 @@ Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (headers/cmake)
 
 Package: libutils-dev-op-pre
-Version: 2.13.22-35
-Maintainer: TsukiNi22
-Installed-Size: 18
-Conflicts: libutils-dev-op
-Breaks: libutils-dev-op
-Filename: pool/main/libutils-dev-pre-2.13.22-Linux-headers-op.deb
-Size: 1230
-MD5sum: 883a14e2d3019470e0d9e7af3b377ee3
-SHA1: 891b9a686419feee21726e8a43f4a5b059f7f3b1
-SHA256: 0fa7eae19964d3b52bcf6be19c8e12ea3c05434d321dd10562da049a78cbf8ce
-Section: devel
-Priority: optional
-Homepage: https://github.com/TsukiNi22/libutils
-Description: C++20 utility library (headers/cmake)
-
-Package: libutils-dev-op-pre
 Version: 2.14.0-36
 Maintainer: TsukiNi22
 Installed-Size: 18
@@ -1663,17 +1649,18 @@ Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (headers/cmake)
 
-Package: libutils-dev-pre
-Version: 2.13.22-35
+Package: libutils-dev-op-pre
+Version: 5.2.1-51
 Maintainer: TsukiNi22
-Installed-Size: 665
-Conflicts: libutils-dev
-Breaks: libutils-dev
-Filename: pool/main/libutils-dev-pre-2.13.22-Linux-headers.deb
-Size: 73162
-MD5sum: b5d9f6334b0420c47379f41280fc0c73
-SHA1: 19199dd619b9c3e6ea4468d8a169db8e957cd1e9
-SHA256: 395b21be66f2f851a7d6b26a30ee7f251715074d1368b11c776444e7012c82d0
+Installed-Size: 18
+Depends: libssl-dev
+Conflicts: libutils-dev-op
+Breaks: libutils-dev-op
+Filename: pool/main/libutils-dev-pre-5.2.1-Linux-headers-op.deb
+Size: 1240
+MD5sum: c864633edc5e0e2bea1dd1eb95d9605f
+SHA1: 8770b323ccbf82c44cc48128f47e4bf362793275
+SHA256: 18bccf262e58c97b21db265f649bf9c00e1d4e72282100f3df4a8b2a5c6162d7
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
@@ -1741,6 +1728,23 @@ Size: 155850
 MD5sum: 5bf6f576658b8bd4efd12e72cb146fdf
 SHA1: 90c78243dd1f3b82d97fda2f4599f27fdb6e1bfd
 SHA256: c0decd0b33c831a7029a88864b45687116724e978034c605c7c8d1acacbbeb71
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (headers/cmake)
+
+Package: libutils-dev-pre
+Version: 5.2.1-51
+Maintainer: TsukiNi22
+Installed-Size: 1236
+Depends: libssl-dev
+Conflicts: libutils-dev
+Breaks: libutils-dev
+Filename: pool/main/libutils-dev-pre-5.2.1-Linux-headers.deb
+Size: 156980
+MD5sum: 4ae0cb26f004a3886d8d6c04f01ad97e
+SHA1: 8e65f306a0fbe863554747caa765ee51f3401dcc
+SHA256: e4e5c1ab8f62da7e5c588ebeb3b79dc2eedb503a31e3e6e16fac5538e24ed9cc
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
@@ -1926,23 +1930,6 @@ Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (optimized)
 
 Package: libutils-op-pre
-Version: 2.13.22-35
-Maintainer: TsukiNi22
-Installed-Size: 3053
-Depends: libutils-dev-pre (= 2.13.22-35), libutils-dev-op-pre (= 2.13.22-35), libssl3
-Conflicts: libutils-op
-Breaks: libutils-op
-Filename: pool/main/libutils-op-pre-2.13.22-Linux-lib.deb
-Size: 718076
-MD5sum: 8f4354f46de52e95aa6961c573335a3e
-SHA1: 5713c674e6dca037de4ea6a2c50dd5188edaa29a
-SHA256: 7a615959bad7b0a2ed6153d17e86cceb3c9cf299147157721164e8c63ea19f8d
-Section: devel
-Priority: optional
-Homepage: https://github.com/TsukiNi22/libutils
-Description: C++20 utility library (optimized)
-
-Package: libutils-op-pre
 Version: 2.14.0-36
 Maintainer: TsukiNi22
 Installed-Size: 3058
@@ -2010,22 +1997,22 @@ Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (optimized)
 
-Package: libutils-pre
-Version: 2.13.22-35
+Package: libutils-op-pre
+Version: 5.2.1-51
 Maintainer: TsukiNi22
-Installed-Size: 4
-Depends: libutils-op-pre (= 2.13.22-35)
-Conflicts: libutils
-Breaks: libutils
-Filename: pool/main/libutils-pre-2.13.22-Linux.deb
-Size: 608
-MD5sum: 4b07d0999e40af0c781d11ff532dcc10
-SHA1: 0e5ce65a532b4dc2640ae825eaee54d327794561
-SHA256: 65cbb3d08e87b68a2410085a877691487749daa98853481a816d19de765d194f
+Installed-Size: 11102
+Depends: libutils-dev-pre (= 5.2.1-51), libutils-dev-op-pre (= 5.2.1-51), libssl3
+Conflicts: libutils-op
+Breaks: libutils-op
+Filename: pool/main/libutils-op-pre-5.2.1-Linux-lib.deb
+Size: 2025536
+MD5sum: 6bac25004c73f7dc2e1f5163edb0d8ef
+SHA1: bf411318e0573bce2082ac8f371becccccefc606
+SHA256: 0e6b6cbe252f1624e183fb4c19fa6cccfaf7f74bff39c649e81413367156585a
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
-Description: C++20 utility library (global)
+Description: C++20 utility library (optimized)
 
 Package: libutils-pre
 Version: 2.14.0-36
@@ -2090,6 +2077,23 @@ Size: 608
 MD5sum: f655c71bc8fdf15f36663929ef90ea7c
 SHA1: 70a7dd5b061fcdfafb8eeeee081e487fcc087092
 SHA256: a9ba45321dc4cacb74e28ca7e11e277c8571426ce5af120579e7e0ce4cb3751f
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (global)
+
+Package: libutils-pre
+Version: 5.2.1-51
+Maintainer: TsukiNi22
+Installed-Size: 4
+Depends: libutils-op-pre (= 5.2.1-51)
+Conflicts: libutils
+Breaks: libutils
+Filename: pool/main/libutils-pre-5.2.1-Linux.deb
+Size: 608
+MD5sum: 74b511824a61ed1efcd75d8602d0444c
+SHA1: 3f185ed65f764fef0287479726788f077b27a8fd
+SHA256: 78d2a638d47dbdd3cceecc83ad712a00a8a13921b8102cc616a77b518ea29850
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
@@ -2263,6 +2267,24 @@ Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (debug)
 
+Package: mingw64-libutils-db-pre
+Version: 5.2.1-51
+Architecture: all
+Maintainer: TsukiNi22
+Installed-Size: 178194
+Depends: mingw64-libutils-dev-pre (= 5.2.1-51), mingw64-libutils-dev-db-pre (= 5.2.1-51)
+Conflicts: mingw64-libutils-db
+Breaks: mingw64-libutils-db
+Filename: pool/main/mingw64-libutils-db-pre-5.2.1-win64-lib.deb
+Size: 27704246
+MD5sum: 4a50123a6d70a8e7849297d05967c07e
+SHA1: ae8f6dfc7f731c458aa8b051282f0b4ce5a04f58
+SHA256: 504d021f41a63f74ad67cb7f2f0da552d758184784f972899a1a22a9080f5487
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (debug)
+
 Package: mingw64-libutils-dev
 Version: 4.1.0-1
 Architecture: all
@@ -2422,6 +2444,23 @@ Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (headers/cmake)
 
+Package: mingw64-libutils-dev-db-pre
+Version: 5.2.1-51
+Architecture: all
+Maintainer: TsukiNi22
+Installed-Size: 21
+Conflicts: mingw64-libutils-dev-db
+Breaks: mingw64-libutils-dev-db
+Filename: pool/main/mingw64-libutils-dev-pre-5.2.1-win64-headers-db.deb
+Size: 1176
+MD5sum: a3333b9af34b6916020b52524ed276af
+SHA1: 0790e02d3c2dac8295c0c7de554cce82aa081f1e
+SHA256: a3b06f3f7c8d9c8bcd80090386b6dc96c31965d7b4ea1db3ea26bd036a1e10e6
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (headers/cmake)
+
 Package: mingw64-libutils-dev-op
 Version: 4.1.0-1
 Architecture: all
@@ -2527,6 +2566,23 @@ Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (headers/cmake)
 
+Package: mingw64-libutils-dev-op-pre
+Version: 5.2.1-51
+Architecture: all
+Maintainer: TsukiNi22
+Installed-Size: 22
+Conflicts: mingw64-libutils-dev-op
+Breaks: mingw64-libutils-dev-op
+Filename: pool/main/mingw64-libutils-dev-pre-5.2.1-win64-headers-op.deb
+Size: 1282
+MD5sum: 91d8c881806ab360d52b58183da99054
+SHA1: e4fae3fc8546ff88feeb696605d435fd9c5b96f6
+SHA256: f96e528f85967782067186a858bd16d38479654c9e3cec1630c490a65106406a
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (headers/cmake)
+
 Package: mingw64-libutils-dev-pre
 Version: 4.3.1-47
 Architecture: all
@@ -2573,6 +2629,23 @@ Size: 155950
 MD5sum: 4df630d643e722ee9441d5bbe69efc32
 SHA1: 000f9c1f5b0a97fdb73153b797059fada46ebe33
 SHA256: 6c93b1838cf29a6482b440323efe7445a01db35a1d8275040ae8832e2a044f17
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (headers/cmake)
+
+Package: mingw64-libutils-dev-pre
+Version: 5.2.1-51
+Architecture: all
+Maintainer: TsukiNi22
+Installed-Size: 1240
+Conflicts: mingw64-libutils-dev
+Breaks: mingw64-libutils-dev
+Filename: pool/main/mingw64-libutils-dev-pre-5.2.1-win64-headers.deb
+Size: 157092
+MD5sum: 6cb7bb68e78d407b4a06bc5f3992fa15
+SHA1: ed7cdc026f52065157ea5c4f4027c4e51e259117
+SHA256: 715c195ad0d2913c8e96851a15000dff0706bec9396f9f7266181dc5ec5ffc48
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
@@ -2689,6 +2762,24 @@ Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
 Description: C++20 utility library (optimized)
 
+Package: mingw64-libutils-op-pre
+Version: 5.2.1-51
+Architecture: all
+Maintainer: TsukiNi22
+Installed-Size: 10912
+Depends: mingw64-libutils-dev-pre (= 5.2.1-51), mingw64-libutils-dev-op-pre (= 5.2.1-51)
+Conflicts: mingw64-libutils-op
+Breaks: mingw64-libutils-op
+Filename: pool/main/mingw64-libutils-op-pre-5.2.1-win64-lib.deb
+Size: 2393904
+MD5sum: a6aa1ef26963f008018791059781bcf4
+SHA1: dad0afe045634c41159cc50ff2fb37bdda4d26b0
+SHA256: 9ebecfae3cc4ddcd508d6670ff62710a35aed45cdeceedcd4265a4cc9fc2791d
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (optimized)
+
 Package: mingw64-libutils-pre
 Version: 4.3.1-47
 Architecture: all
@@ -2738,6 +2829,24 @@ Size: 654
 MD5sum: bfc5adab7409d84bd346d1f995a3aa22
 SHA1: ccfdf8d62573183bf178c90dacd87e3c4d170bee
 SHA256: d5c89f58766bcc0aca69482e546762386d95ff54ae7186e7fa750924c11c593f
+Section: devel
+Priority: optional
+Homepage: https://github.com/TsukiNi22/libutils
+Description: C++20 utility library (global)
+
+Package: mingw64-libutils-pre
+Version: 5.2.1-51
+Architecture: all
+Maintainer: TsukiNi22
+Installed-Size: 8
+Depends: mingw64-libutils-op-pre (= 5.2.1-51)
+Conflicts: mingw64-libutils
+Breaks: mingw64-libutils
+Filename: pool/main/mingw64-libutils-pre-5.2.1-win64.deb
+Size: 652
+MD5sum: b45fdedb9335d9cb9d7ee39f730c3707
+SHA1: fe58dad93306b9064132710b59eb6cb820b63b01
+SHA256: a138e446a8a9cdab40d338f62489a31f914ff1d381c42fde1d6209b8b68cd784
 Section: devel
 Priority: optional
 Homepage: https://github.com/TsukiNi22/libutils
