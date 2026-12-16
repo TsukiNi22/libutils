@@ -20,6 +20,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [pre-release] (empty)
 
+## [v5.2.0-pre] - 2026-12-16
+### Changed
+- `<utils/utils.hpp>` alone gives the observers, their notifiers and instances, `utils::type::Worker` and `utils::smanip::FixedString` (`_Observer` was only a marker: the headers had to be included directly)
+- `utils::arguments::demangle` is a migration (`_migration(6, 0, 0)`, removed around v6.0.0: use `utils::smanip::demangle`)
+- The exceptions make the link to their file with `utils::iomanip::existing_file_hyperlink` (same output)
+- `ANotifier` holds the creation traces: its size changes, a project inheriting it must be rebuilt
+
+### Added
+- Creation trace of the observed instances: the memory leak report shows where each leaked instance was created, `file:line:column` as a clickable link (Linux only, off by default, `UTILS_OBSERVER_TRACE=1` or `utils::security::observer::trace::enable(true)`; needs `-g` and `llvm-symbolizer`, else `module+0xoffset`)
+- `utils::security::observer::Trace` and `utils::security::observer::trace` (`Frame`, `Cache`, `enabled`, `enable`, `capture`, `format`), in C `utils_observer_trace_enable` / `utils_observer_trace_enabled`
+- `utils::smanip::demangle` (a symbol or a type name, unchanged when it can't be demangled), in C `utils_smanip_demangle` / `utils_smanip_demangle_r`
+- `utils::iomanip::existing_file_hyperlink` (a link to the file only when it exists), in C `utils_iomanip_existing_file_hyperlink` / `_r`
+
 ## [v5.1.1-pre] - 2026-11-27
 ### Changed
 - `IGpu` (so every gpu handler: `AGpu`, `CudaGpu`, `OpenCLGpu`, `VulkanGpu`, the handler of the C side) and `HybridMemory` carry the `Observer` like the other classes (leak report at the exit)
@@ -445,7 +458,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial version of the utils library with multiple tools (see [README-1.0.0](https://github.com/TsukiNi22/libutils/blob/v1.0.0/README.md) for more details)
 
-[pre-release]: https://github.com/TsukiNi22/libutils/compare/v5.1.1-pre...HEAD
+[pre-release]: https://github.com/TsukiNi22/libutils/compare/v5.2.0-pre...HEAD
+[v5.2.0-pre]: https://github.com/TsukiNi22/libutils/compare/v5.1.1-pre...v5.2.0-pre
 [v5.1.1-pre]: https://github.com/TsukiNi22/libutils/compare/v5.1.0-pre...v5.1.1-pre
 [v5.1.0-pre]: https://github.com/TsukiNi22/libutils/compare/v5.0.0...v5.1.0-pre
 [v5.0.0]: https://github.com/TsukiNi22/libutils/compare/v4.3.1-pre...v5.0.0
