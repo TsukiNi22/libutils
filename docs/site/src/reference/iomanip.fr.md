@@ -47,7 +47,7 @@ Fonctions qui renvoient les séquences d'échappement ANSI (à écrire sur un te
 | `scroll_up(n)`, `scroll_down(n)` | Défilement |
 | `save_screen()`, `load_screen()` | Écran alternatif |
 | `hyperlink(display, link)`, `file_hyperlink(display, path)` | Liens cliquables (OSC 8) |
-| `existing_file_hyperlink(display, path)` | `file_hyperlink` vers le chemin absolu, `display` seul sans ce fichier |
+| `existing_file_hyperlink(display, path)` | `file_hyperlink` vers le chemin absolu (URI `file:///C:/` sous Windows), `display` seul sans ce fichier |
 | `esc()`, `csi(code)` | `ESC` / `ESC[` brut + code |
 
 > [!NOTE]
