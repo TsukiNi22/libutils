@@ -47,7 +47,7 @@ Functions returning the ANSI escape sequences (to write on a terminal) and reade
 | `scroll_up(n)`, `scroll_down(n)` | Scroll |
 | `save_screen()`, `load_screen()` | Alternate screen |
 | `hyperlink(display, link)`, `file_hyperlink(display, path)` | Clickable links (OSC 8) |
-| `existing_file_hyperlink(display, path)` | `file_hyperlink` to the absolute path, `display` alone without such a file |
+| `existing_file_hyperlink(display, path)` | `file_hyperlink` to the absolute path (a `file:///C:/` URI on Windows), `display` alone without such a file |
 | `esc()`, `csi(code)` | Raw `ESC` / `ESC[` + code |
 
 > [!NOTE]
