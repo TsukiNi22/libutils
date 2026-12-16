@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [pre-release] (empty)
 
+## [v5.2.1-pre] - 2026-12-16
+> [!NOTE]
+> First packages of the changes of v5.2.0-pre: its Windows unit tests failed, so it has no release.
+
+### Fixed
+- On Windows, the link of `utils::iomanip::existing_file_hyperlink` (exceptions, `utils_iomanip_existing_file_hyperlink` / `_r`) is a valid file URI: `file:///C:/...` with forward slashes, `file://server/share/...` for a UNC path (same output on Linux)
+
 ## [v5.2.0-pre] - 2026-12-16
 ### Changed
 - `<utils/utils.hpp>` alone gives the observers, their notifiers and instances, `utils::type::Worker` and `utils::smanip::FixedString` (`_Observer` was only a marker: the headers had to be included directly)
@@ -458,7 +465,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial version of the utils library with multiple tools (see [README-1.0.0](https://github.com/TsukiNi22/libutils/blob/v1.0.0/README.md) for more details)
 
-[pre-release]: https://github.com/TsukiNi22/libutils/compare/v5.2.0-pre...HEAD
+[pre-release]: https://github.com/TsukiNi22/libutils/compare/v5.2.1-pre...HEAD
+[v5.2.1-pre]: https://github.com/TsukiNi22/libutils/compare/v5.2.0-pre...v5.2.1-pre
 [v5.2.0-pre]: https://github.com/TsukiNi22/libutils/compare/v5.1.1-pre...v5.2.0-pre
 [v5.1.1-pre]: https://github.com/TsukiNi22/libutils/compare/v5.1.0-pre...v5.1.1-pre
 [v5.1.0-pre]: https://github.com/TsukiNi22/libutils/compare/v5.0.0...v5.1.0-pre
