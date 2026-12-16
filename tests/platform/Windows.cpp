@@ -396,9 +396,14 @@ TEST(Hyperlink, ExistingFileIsAUri) {
     EXPECT_EQ(utils::iomanip::existing_file_hyperlink("root", "C:\\"), root);
     EXPECT_EQ(utils::iomanip::existing_file_hyperlink("root", "C:/"), root);
 
-    const std::string file = utils::iomanip::file_hyperlink("f", "/C:/windows/win.ini");
-    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "C:\\windows\\win.ini"), file);
-    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "\\\\?\\C:\\windows\\win.ini"), file); // extended length
+    // a file which is there whatever the machine: the test binary
+    char buf[4096];
+    const ssize_t len = utils::platform::readlink("/proc/self/exe", buf, sizeof(buf));
+    ASSERT_GT(len, 0);
+    const std::string exe(buf, static_cast<std::size_t>(len));
+    const std::string file = utils::iomanip::file_hyperlink("f", "/" + std::filesystem::path(exe).generic_string());
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", exe), file);
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "\\\\?\\" + exe), file); // extended length
 
     // a path without drive: the one the system gives it
     const std::string drive = std::filesystem::absolute("/").generic_string();
