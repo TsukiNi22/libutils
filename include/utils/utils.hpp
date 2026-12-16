@@ -189,7 +189,7 @@ File Description:
 /* Activate all the security tools */
 #ifdef _Security
     #define _Encryption
-    #define _Observer // This define is just to show the obervers exist (need hard import to use)
+    #define _Observer
 #endif
 
 //----------------------------------------------------------------//
@@ -230,6 +230,7 @@ File Description:
 #ifdef _CustomType
     // -> Multiple custom type
     #include "type/Freezable.hpp"   // utils::type::Freezable
+    #include "type/Worker.hpp"      // utils::type::Worker
 #endif
 
 /* Bidirectional Lookup Table */
@@ -347,6 +348,7 @@ File Description:
     // -> Handling of string manipulation
     #include "manip/smanip/parser/Parser.hpp" // utils::smanip::parser::IParser, utils::smanip::parser::*Parser
     #include "manip/smanip/codec/Codec.hpp"   // utils::smanip::codec::ICodec, utils::smanip::codec::*Codec
+    #include "manip/smanip/FixedString.hpp"   // utils::smanip::FixedString
     #include "manip/smanip/format.hpp"        // utils::smanip::format
 #endif
 
@@ -382,6 +384,15 @@ File Description:
 /* Security */
 #ifdef _Security
     // -> Handling of multiple security tools
+#endif
+
+/* Security - Observer */
+#ifdef _Observer
+    // -> Memory leak observers & their notifiers
+    #include "security/observer/MemoryLeakNotifier.hpp"   // utils::security::observer::MemoryLeakNotifier, INotifier, ANotifier
+    #include "security/observer/UnsafeObserver.hpp"       // utils::security::observer::UnsafeObserver<"name">
+    #include "security/observer/Instances.hpp"            // utils::security::observer::instances::id_handler, notifiers
+    #include "security/observer/Observer.hpp"             // utils::security::observer::Observer<"name">, IObserver, AObserver
 #endif
 
 /* Security - Encryption */

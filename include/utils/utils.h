@@ -172,7 +172,7 @@ File Description:
 /* Activate all the security tools */
 #ifdef _Security
     #define _Encryption
-    #define _Observer // This define is just to show the obervers exist (need hard import to use)
+    #define _Observer
 #endif
 
 //----------------------------------------------------------------//
