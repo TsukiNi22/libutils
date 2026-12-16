@@ -20,6 +20,7 @@ File Description:
 #include "utils/security/observer/Instances.hpp"
 #include "utils/security/observer/INotifier.hpp"
 #include "utils/security/encryption/AESKey.hpp"
+#include "utils/security/observer/Trace.hpp"
 #include "utils/attribute/Attribute.hpp"
 #include "utils/manip/smanip/CApi.hpp"
 #include "utils/exception/CApi.hpp"
@@ -295,4 +296,14 @@ _cold _nothrow int utils_observer_trigger(void)
         for (std::unique_ptr<utils::security::observer::INotifier>& notifier: utils::security::observer::instances::notifiers())
             notifier->trigger();
     });
+}
+
+_cold _nothrow void utils_observer_trace_enable(bool status)
+{
+    utils::security::observer::trace::enable(status);
+}
+
+_cold _nodiscard _nothrow bool utils_observer_trace_enabled(void)
+{
+    return utils::security::observer::trace::enabled();
 }

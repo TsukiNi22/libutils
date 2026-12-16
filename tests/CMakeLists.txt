@@ -106,6 +106,8 @@ set(SRC
     security/observer/Observer.cpp
     security/observer/UnsafeObserver.cpp
     security/observer/ANotifier.cpp
+    security/observer/Includes.cpp
+    security/observer/Trace.cpp
 )
 
 # Unix test fixtures (fork, socketpair, epoll, mkfifo...): the Windows versions are in platform/Windows.cpp

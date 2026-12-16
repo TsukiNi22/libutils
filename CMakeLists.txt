@@ -127,6 +127,7 @@ set(SRC
     src/utils/security/observer/Instances.cpp
     src/utils/security/observer/ANotifier.cpp
     src/utils/security/observer/MemoryLeakNotifier.cpp
+    src/utils/security/observer/Trace.cpp
 
     ## Security (C API)
     src/utils/security/CApi.cpp

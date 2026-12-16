@@ -22,6 +22,7 @@ File Description:
 #include "utils/security/observer/Instances.hpp"
 #include "utils/security/observer/ANotifier.hpp"
 #include "utils/exception/ExceptionDefine.hpp"
+#include "utils/security/observer/Trace.hpp"
 #include "utils/attribute/Attribute.hpp"
 #include "utils/platform/Dlfcn.hpp"
 #include <string_view>
@@ -65,6 +66,11 @@ _hot void utils::security::observer::ANotifier::link(const std::uint64_t id, std
     // Store the new instance
     this->_links[id] = instance;
 
+    // Store where it was created
+    if (utils::security::observer::trace::enabled()) _unlikely {
+        this->_traces[id] = utils::security::observer::trace::capture();
+    }
+
     // Internal sub-call
     if (this->hasLinkOverload()) {this->link_(id, instance, safe_mode);}
 }
@@ -87,6 +93,7 @@ _hot void utils::security::observer::ANotifier::unlink(const std::uint64_t id, c
 
     // Remove the id from storage
     this->_links.erase(id);
+    this->_traces.erase(id);
 
     // Internal sub-call
     if (this->hasUnlinkOverload()) {this->unlink_(id, safe_mode);}
@@ -102,6 +109,7 @@ _cold void utils::security::observer::ANotifier::clear(const bool safe_mode)
     // Free all the link
     for (const auto &[id, _]: this->_links) utils::security::observer::instances::id_handler().free(id, safe_mode);
     this->_links.clear();
+    this->_traces.clear();
 
     // Internal sub-call
     if (this->hasClearOverload()) {this->clear_(safe_mode);}

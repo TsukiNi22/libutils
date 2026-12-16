@@ -20,6 +20,7 @@ File Description:
     #include "../../exception/ExceptionDefine.hpp"          // utils::exception::InternalCode
     #include "../../attribute/Attribute.hpp"                // _cold, _hot, _nodiscard, _unused
     #include "INotifier.hpp"                                // utils::security::observer::INotifier
+    #include "Trace.hpp"                                    // utils::security::observer::Trace
     #include <unordered_map>                                // std::unordered_map
     #include <string_view>                                  // std::string_view
     #include <cstdint>                                      // std::uint64_t
@@ -35,6 +36,7 @@ class ANotifier: public utils::security::observer::INotifier {
         std::mutex _lock; // Handling of multithreading
         std::string _origin = "[unknown]"; // module path/name
         std::unordered_map<std::uint64_t, std::string> _links;
+        std::unordered_map<std::uint64_t, utils::security::observer::Trace> _traces; // only filled when the trace is enabled
 
         // ------------ Function ---------- //
         _cold void link_(_unused const std::uint64_t id, _unused std::string_view instance, _unused const bool safe_mode) override

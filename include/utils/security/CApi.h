@@ -97,6 +97,10 @@ _nodiscard _nothrow _null_terminated_string_arg(1) utils_observer_t* utils_obser
 _nothrow void utils_observer_destroy(utils_observer_t* observer); // NULL: nothing (unlinked)
 _nodiscard _nothrow int utils_observer_trigger(void); // force every notifier to check its status now (memory leak: report the instances still linked)
 
+/* creation trace of the observers, shown in the leak report (Linux only, also UTILS_OBSERVER_TRACE=1) */
+_nothrow void utils_observer_trace_enable(bool status); // observers created from now on, the captured traces are kept
+_nodiscard _nothrow bool utils_observer_trace_enabled(void);
+
 #ifdef __cplusplus
     } // end of: extern "C"
 #endif
