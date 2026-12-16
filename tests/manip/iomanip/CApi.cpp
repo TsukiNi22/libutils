@@ -58,6 +58,9 @@ TEST_F(IomanipCApiTest, SequencesWithArguments)
     EXPECT_EQ(std::string(utils_iomanip_reset_style(C_API_IOMANIP_RESET_STYLE_BAR)), utils::iomanip::reset_style(utils::iomanip::ResetStyle::Bar));
     EXPECT_EQ(std::string(utils_iomanip_hyperlink("site", "https://x")), utils::iomanip::hyperlink("site", "https://x"));
     EXPECT_EQ(std::string(utils_iomanip_csi("2J")), utils::iomanip::screen());
+    EXPECT_EQ(std::string(utils_iomanip_existing_file_hyperlink("root", "/")), utils::iomanip::file_hyperlink("root", "/"));
+    EXPECT_EQ(std::string(utils_iomanip_existing_file_hyperlink("f", "/nowhere/f")), "f");
+    EXPECT_EQ(utils_iomanip_existing_file_hyperlink_r("f", "/nowhere/f", nullptr, 0), 1u);
 }
 
 TEST_F(IomanipCApiTest, SeveralStylesInOneSequence)

@@ -541,6 +541,16 @@ _hot _nothrow size_t utils_iomanip_file_hyperlink_r(const char* display, const c
     return utils::exception::c_api::guard_fallback(0, [&](void) -> std::size_t {return utils::smanip::c_api::copy_r(utils::iomanip::file_hyperlink(utils::exception::c_api::not_null(display, "display"), utils::exception::c_api::not_null(path, "path")), buf, size);});
 }
 
+_cold _nothrow const char* utils_iomanip_existing_file_hyperlink(const char* display, const char* path)
+{
+    return utils::exception::c_api::guard_fallback(nullptr, [&](void) -> const char* {return kept<__LINE__>(utils::iomanip::existing_file_hyperlink(utils::exception::c_api::not_null(display, "display"), utils::exception::c_api::not_null(path, "path")));});
+}
+
+_cold _nothrow size_t utils_iomanip_existing_file_hyperlink_r(const char* display, const char* path, char* buf, size_t size)
+{
+    return utils::exception::c_api::guard_fallback(0, [&](void) -> std::size_t {return utils::smanip::c_api::copy_r(utils::iomanip::existing_file_hyperlink(utils::exception::c_api::not_null(display, "display"), utils::exception::c_api::not_null(path, "path")), buf, size);});
+}
+
 _hot _nothrow const char* utils_iomanip_set_style(utils_iomanip_style_t style)
 {
     return utils::exception::c_api::guard_fallback(nullptr, [&](void) -> const char* {return kept<__LINE__>(utils::iomanip::set_style(static_cast<utils::iomanip::Style>(style)));});

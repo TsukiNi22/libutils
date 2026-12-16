@@ -28,6 +28,8 @@ File Description:
     #include "../../platform/Windows.hpp"
 #endif
 #include <initializer_list>
+#include <system_error>
+#include <filesystem>
 #include <stdexcept>
 #include <iostream>
 #include <sstream>
@@ -217,4 +219,14 @@ _cold _nodiscard utils::iomanip::AdvancedMouseEvent utils::iomanip::read_advance
     }
 
     return event;
+}
+
+_cold _nodiscard std::string utils::iomanip::existing_file_hyperlink(const std::string& display, const std::string& path)
+{
+    std::error_code error;
+
+    // A relative path is resolved from the current directory
+    const std::filesystem::path absolute = std::filesystem::absolute(path, error).lexically_normal();
+    if (error || !std::filesystem::exists(absolute, error)) return display;
+    return utils::iomanip::file_hyperlink(display, absolute.string());
 }

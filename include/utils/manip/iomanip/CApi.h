@@ -272,6 +272,8 @@ _nodiscard _nothrow _null_terminated_string_arg(1) _null_terminated_string_arg(2
 _nodiscard _nothrow _null_terminated_string_arg(1) _null_terminated_string_arg(2) _write_only(3, 4) size_t utils_iomanip_hyperlink_r(const char* display, const char* link, char* buf, size_t size);
 _nodiscard _nothrow _null_terminated_string_arg(1) _null_terminated_string_arg(2) const char* utils_iomanip_file_hyperlink(const char* display, const char* path);
 _nodiscard _nothrow _null_terminated_string_arg(1) _null_terminated_string_arg(2) _write_only(3, 4) size_t utils_iomanip_file_hyperlink_r(const char* display, const char* path, char* buf, size_t size);
+_nodiscard _nothrow _null_terminated_string_arg(1) _null_terminated_string_arg(2) const char* utils_iomanip_existing_file_hyperlink(const char* display, const char* path); // display alone without such a file
+_nodiscard _nothrow _null_terminated_string_arg(1) _null_terminated_string_arg(2) _write_only(3, 4) size_t utils_iomanip_existing_file_hyperlink_r(const char* display, const char* path, char* buf, size_t size);
 // style
 _nodiscard _nothrow const char* utils_iomanip_set_style(utils_iomanip_style_t style);
 _nodiscard _nothrow _write_only(2, 3) size_t utils_iomanip_set_style_r(utils_iomanip_style_t style, char* buf, size_t size);
