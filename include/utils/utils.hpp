@@ -349,6 +349,7 @@ File Description:
     #include "manip/smanip/parser/Parser.hpp" // utils::smanip::parser::IParser, utils::smanip::parser::*Parser
     #include "manip/smanip/codec/Codec.hpp"   // utils::smanip::codec::ICodec, utils::smanip::codec::*Codec
     #include "manip/smanip/FixedString.hpp"   // utils::smanip::FixedString
+    #include "manip/smanip/demangle.hpp"      // utils::smanip::demangle
     #include "manip/smanip/format.hpp"        // utils::smanip::format
 #endif
 

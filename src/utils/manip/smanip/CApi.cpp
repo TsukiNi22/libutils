@@ -21,6 +21,7 @@ File Description:
 #include "utils/manip/smanip/parser/EETPParser.hpp"
 #include "utils/manip/smanip/codec/ICodec.hpp"
 #include "utils/exception/ExceptionDefine.hpp"
+#include "utils/manip/smanip/demangle.hpp"
 #include "utils/attribute/Attribute.hpp"
 #include "utils/manip/smanip/format.hpp"
 #include "utils/manip/smanip/CApi.hpp"
@@ -108,7 +109,6 @@ _hot _nothrow size_t utils_string_copy_r(const utils_string_t* str, char* buf, s
 
 _cold _nothrow const char* utils_smanip_format(const char* str)
 {
-    // xstyle: ignore-next CPP-THIS (false positive: _thread_local is the attribute macro, not a member)
     static _thread_local std::string formated;
 
     return utils::exception::c_api::guard_fallback(nullptr, [&](void) -> const char* {formated = utils::smanip::format(utils::exception::c_api::not_null(str, "string")); return formated.c_str();});
@@ -117,6 +117,21 @@ _cold _nothrow const char* utils_smanip_format(const char* str)
 _cold _nothrow size_t utils_smanip_format_r(const char* str, char* buf, size_t size)
 {
     return utils::exception::c_api::guard_fallback(0, [&](void) -> std::size_t {return utils::smanip::c_api::copy_r(utils::smanip::format(utils::exception::c_api::not_null(str, "string")), buf, size);});
+}
+
+//----------------------------------------------------------------//
+/* DEMANGLE */
+
+_cold _nothrow const char* utils_smanip_demangle(const char* name)
+{
+    static _thread_local std::string demangled;
+
+    return utils::exception::c_api::guard_fallback(nullptr, [&](void) -> const char* {demangled = utils::smanip::demangle(utils::exception::c_api::not_null(name, "name")); return demangled.c_str();});
+}
+
+_cold _nothrow size_t utils_smanip_demangle_r(const char* name, char* buf, size_t size)
+{
+    return utils::exception::c_api::guard_fallback(0, [&](void) -> std::size_t {return utils::smanip::c_api::copy_r(utils::smanip::demangle(utils::exception::c_api::not_null(name, "name")), buf, size);});
 }
 
 //----------------------------------------------------------------//

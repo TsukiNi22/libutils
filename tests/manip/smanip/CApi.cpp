@@ -99,6 +99,18 @@ TEST_F(SmanipCApiTest, FormatIsTheCppOne)
     EXPECT_TRUE(utils_exception.exception);
 }
 
+TEST_F(SmanipCApiTest, DemangleIsTheCppOne)
+{
+    char buf[8] = {};
+
+    EXPECT_STREQ(utils_smanip_demangle("_Z3fooi"), "foo(int)");
+    EXPECT_STREQ(utils_smanip_demangle("open_connection"), "open_connection");
+    EXPECT_EQ(utils_smanip_demangle_r("_Z3fooi", buf, sizeof(buf)), std::string("foo(int)").size()); // truncated
+    EXPECT_STREQ(buf, "foo(int");
+    EXPECT_EQ(utils_smanip_demangle(nullptr), nullptr);
+    EXPECT_TRUE(utils_exception.exception);
+}
+
 //----------------------------------------------------------------//
 /* CODEC */
 

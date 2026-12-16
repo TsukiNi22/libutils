@@ -66,6 +66,10 @@ _nodiscard _nothrow _write_only(2, 3) size_t utils_string_copy_r(const utils_str
 _nodiscard _nothrow _null_terminated_string_arg(1) const char* utils_smanip_format(const char* str); // valid until the next call in the thread (NULL on error)
 _nodiscard _nothrow _null_terminated_string_arg(1) _write_only(2, 3) size_t utils_smanip_format_r(const char* str, char* buf, size_t size); // copied in buf (truncated, always '\0' terminated), returns the full length like snprintf (0 on error)
 
+/* demangle (utils::smanip::demangle: a symbol or a type name, unchanged when it can't be demangled) */
+_nodiscard _nothrow _null_terminated_string_arg(1) const char* utils_smanip_demangle(const char* name); // valid until the next call in the thread (NULL on error), a C name like "i" is read as a type
+_nodiscard _nothrow _null_terminated_string_arg(1) _write_only(2, 3) size_t utils_smanip_demangle_r(const char* name, char* buf, size_t size); // like utils_smanip_format_r
+
 /* codec */
 _nodiscard _nothrow utils_codec_t* utils_codec_create_base64(void); // utils::smanip::codec::Base64Codec, NULL on error
 _nodiscard _nothrow utils_codec_t* utils_codec_create(utils_codec_fn_t encode, utils_codec_fn_t decode, void* data); // codec of the C side, NULL on error
