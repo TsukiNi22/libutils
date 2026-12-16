@@ -39,7 +39,7 @@ int main(void)
 `#include <utils.hpp>` équivaut à `<utils/utils.hpp>` (une redirection, avec un message quand `utils/utils.hpp` est introuvable). Depuis C, le header racine est `<utils.h>` : voir [Utiliser libutils depuis C](page:c-api).
 
 > [!IMPORTANT]
-> Incluez toujours le header racine, jamais un header de libutils un par un. La seule exception : les [observers](page:security#observer) (`<utils/security/observer/Observer.hpp>`...).
+> Incluez toujours le header racine, jamais un header de libutils un par un.
 
 ## Sections {#sections}
 

@@ -1,7 +1,7 @@
 +++
 title = "IOManip"
 summary = "Fonctions qui renvoient les séquences d'échappement ANSI (styles, couleurs, curseur, écran, modes, liens) et lecteurs des rapports du terminal."
-keywords = "iomanip ansi séquence échappement couleur style gras souligné curseur écran effacer lien hypertexte souris rapport enable_ansi utils_iomanip"
+keywords = "existing_file_hyperlink iomanip ansi séquence échappement couleur style gras souligné curseur écran effacer lien hypertexte souris rapport enable_ansi utils_iomanip"
 +++
 
 | Define | Groupe | Namespace | Headers |
@@ -47,7 +47,11 @@ Fonctions qui renvoient les séquences d'échappement ANSI (à écrire sur un te
 | `scroll_up(n)`, `scroll_down(n)` | Défilement |
 | `save_screen()`, `load_screen()` | Écran alternatif |
 | `hyperlink(display, link)`, `file_hyperlink(display, path)` | Liens cliquables (OSC 8) |
+| `existing_file_hyperlink(display, path)` | `file_hyperlink` vers le chemin absolu, `display` seul sans ce fichier |
 | `esc()`, `csi(code)` | `ESC` / `ESC[` brut + code |
+
+> [!NOTE]
+> Les liens sont écrits même quand la sortie n'est pas un terminal (fichier, pipe).
 
 ## Modes {#modes}
 

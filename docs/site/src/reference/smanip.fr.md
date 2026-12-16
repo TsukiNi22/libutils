@@ -1,7 +1,7 @@
 +++
 title = "SManip"
-summary = "Outils de chaînes : texte stylé avec des balises, chaînes à la compilation, codecs (Base64) et le parser EETP qui encadre et chiffre les messages d'une connexion."
-keywords = "smanip chaîne format style balise FixedString codec Base64Codec encoder décoder parser EETPParser EETPContent SYN SO utils_string utils_codec utils_eetp utils_smanip_format"
+summary = "Outils de chaînes : texte stylé avec des balises, chaînes à la compilation, noms démanglés, codecs (Base64) et le parser EETP qui encadre et chiffre les messages d'une connexion."
+keywords = "smanip chaîne format style balise FixedString demangle utils_smanip_demangle codec Base64Codec encoder décoder parser EETPParser EETPContent SYN SO utils_string utils_codec utils_eetp utils_smanip_format"
 +++
 
 | Define | Groupe | Namespace | Headers |
@@ -26,6 +26,19 @@ std::cout << utils::smanip::format("<strong|underlined>USAGE<> ./app [options]")
 
 > [!NOTE]
 > `fixed_string` (renommé `FixedString` en `v3.0.0`) et `fixed_string.hpp` ont été supprimés en `v4.0.0`.
+
+## demangle {#demangle}
+
+`utils::smanip::demangle(name)` donne le nom lisible d'un symbole ou de `typeid(T).name()`. Le nom est inchangé s'il ne peut pas être décodé, `""` pour `nullptr`.
+
+```cpp
+std::cout << utils::smanip::demangle(typeid(std::string).name()) << std::endl;
+```
+
+En C : `utils_smanip_demangle(name)` (valide jusqu'au prochain appel du thread) ou `utils_smanip_demangle_r(name, buf, size)`.
+
+> [!WARNING]
+> Un nom C d'une lettre est lu comme un type (`"i"` -> `int`).
 
 ## Codec {#codec}
 

@@ -1,7 +1,7 @@
 +++
 title = "SManip"
-summary = "String tools: styled text with tags, compile time strings, codecs (Base64) and the EETP parser that frames and encrypts the messages of a connection."
-keywords = "smanip string format style tag FixedString codec Base64Codec encode decode parser EETPParser EETPContent SYN SO utils_string utils_codec utils_eetp utils_smanip_format"
+summary = "String tools: styled text with tags, compile time strings, demangled names, codecs (Base64) and the EETP parser that frames and encrypts the messages of a connection."
+keywords = "smanip string format style tag FixedString demangle utils_smanip_demangle codec Base64Codec encode decode parser EETPParser EETPContent SYN SO utils_string utils_codec utils_eetp utils_smanip_format"
 +++
 
 | Define | Group | Namespace | Headers |
@@ -26,6 +26,19 @@ std::cout << utils::smanip::format("<strong|underlined>USAGE<> ./app [options]")
 
 > [!NOTE]
 > `fixed_string` (renamed `FixedString` in `v3.0.0`) and `fixed_string.hpp` were removed in `v4.0.0`.
+
+## demangle {#demangle}
+
+`utils::smanip::demangle(name)` gives the readable name of a symbol or of `typeid(T).name()`. The name is unchanged when it can't be demangled, `""` for `nullptr`.
+
+```cpp
+std::cout << utils::smanip::demangle(typeid(std::string).name()) << std::endl;
+```
+
+In C: `utils_smanip_demangle(name)` (valid until the next call in the thread) or `utils_smanip_demangle_r(name, buf, size)`.
+
+> [!WARNING]
+> A one letter C name is read as a type (`"i"` -> `int`).
 
 ## Codec {#codec}
 
