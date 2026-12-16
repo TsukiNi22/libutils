@@ -27,32 +27,16 @@ File Description:
     #include "../exception/basic/ErrorException.hpp"    // utils::exception::ErrorException
     #include "../security/observer/Observer.hpp"        // utils::security::observer::Observer
     #include "../exception/ExceptionDefine.hpp"         // utils::exception::* (Type)
+    #include "../manip/smanip/demangle.hpp"             // utils::smanip::demangle
     #include "../attribute/Attribute.hpp"               // _cold, _hot, _nodiscard, _unlikely
     #include <type_traits>                              // std::remove_cvref_t
-    #include <cxxabi.h>                                 // abi::__cxa_demangle
     #include <typeinfo>                                 // typeid
     #include <concepts>                                 // std::same_as
     #include <utility>                                  // std::forward, std::as_const
-    #include <cstdlib>                                  // std::free
-    #include <memory>                                   // std::unique_ptr
     #include <string>                                   // std::string
     #include <any>                                      // std::any, std::any_cast
 
 namespace utils::arguments { // namespace start
-//----------------------------------------------------------------//
-/* PROTOTYPE */
-
-/* tools */
-_cold _nodiscard inline std::string demangle(const char* mangledName)
-{
-    int status = 0;
-    std::unique_ptr<char, void(*)(void*)> demangled(
-        abi::__cxa_demangle(mangledName, nullptr, nullptr, &status),
-        std::free
-    );
-    return (status == 0 && demangled) ? demangled.get() : mangledName;
-}
-
 //----------------------------------------------------------------//
 /* CLASS */
 
@@ -67,7 +51,7 @@ class Setting: private utils::security::observer::Observer<"Setting"> {
         {
             const T* value = std::any_cast<T>(&this->_setting); // single type check, no copy
             if (!value) _unlikely {
-                throw utils::exception::ErrorException(utils::exception::InternalCode::BadCast, utils::arguments::demangle(this->_setting.type().name()) + " -> " + utils::arguments::demangle(typeid(T).name()));
+                throw utils::exception::ErrorException(utils::exception::InternalCode::BadCast, utils::smanip::demangle(this->_setting.type().name()) + " -> " + utils::smanip::demangle(typeid(T).name()));
             }
             return *value;
         };
@@ -93,6 +77,11 @@ class Setting: private utils::security::observer::Observer<"Setting"> {
         // ----------- Destructor --------- //
         ~Setting() = default;
 };
+
+//----------------------------------------------------------------//
+/* MIGRATION */
+
+_cold _nodiscard _migration(6, 0, 0) inline std::string demangle(const char* mangledName) {return utils::smanip::demangle(mangledName);};
 
 } // namespace end
 #endif /* SETTING_H */

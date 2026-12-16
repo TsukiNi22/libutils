@@ -45,6 +45,7 @@ set(SRC
 
     # S - Manip
     manip/smanip/Format.cpp
+    manip/smanip/Demangle.cpp
     manip/smanip/Base64Codec.cpp
     manip/smanip/EETPParser.cpp
     manip/smanip/CApi.cpp

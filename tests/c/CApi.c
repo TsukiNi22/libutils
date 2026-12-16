@@ -152,6 +152,7 @@ static void test_smanip(void)
     CHECK(strcmp(utils_string_data(out), "aGVsbG8=") == 0);
     CHECK(utils_string_size(out) == 8);
     CHECK(strcmp(utils_smanip_format("<>"), utils_iomanip_reset()) == 0);
+    CHECK(strcmp(utils_smanip_demangle("_Z3fooi"), "foo(int)") == 0);
     utils_string_destroy(out);
     utils_codec_destroy(codec);
 }
