@@ -81,6 +81,7 @@ TEST(ANSI, ExistingFileHyperlinks) {
     const std::string path = std::filesystem::absolute(__FILE__).string();
 
     EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", path), utils::iomanip::file_hyperlink("f", path));
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("root", "/"), ESC "]8;;file:///" ESC "\\root" ESC "]8;;" ESC "\\");
     EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "/nowhere/f"), "f");
     EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "nowhere/f"), "f");
     EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", ""), "f");

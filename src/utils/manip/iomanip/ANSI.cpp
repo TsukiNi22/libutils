@@ -31,6 +31,7 @@ File Description:
 #include <system_error>
 #include <filesystem>
 #include <stdexcept>
+#include <algorithm>
 #include <iostream>
 #include <sstream>
 #include <utility>
@@ -225,8 +226,24 @@ _cold _nodiscard std::string utils::iomanip::existing_file_hyperlink(const std::
 {
     std::error_code error;
 
+    #ifdef UTILS_WINDOWS
+        // Kept as given: libstdc++ puts the current drive in front of "\\server\share" and "\\?\..."
+        const bool resolve = !path.starts_with("\\\\") && !path.starts_with("//");
+    #else
+        constexpr bool resolve = true;
+    #endif
+
     // A relative path is resolved from the current directory
-    const std::filesystem::path absolute = std::filesystem::absolute(path, error).lexically_normal();
+    const std::filesystem::path absolute = resolve ? std::filesystem::absolute(path, error).lexically_normal() : std::filesystem::path(path);
     if (error || !std::filesystem::exists(absolute, error)) return display;
-    return utils::iomanip::file_hyperlink(display, absolute.string());
+    std::string target = absolute.string();
+    #ifdef UTILS_WINDOWS
+        // File URI: forward slashes, "/C:/..." for a drive, "server/share/..." for a UNC path
+        std::ranges::replace(target, '\\', '/');
+        if (target.starts_with("//?/UNC/")) target.erase(0, 8);
+        else if (target.starts_with("//?/")) target.erase(0, 3); // extended length: "/C:/..."
+        else if (target.starts_with("//")) target.erase(0, 2);
+        else target.insert(0, 1, '/');
+    #endif
+    return utils::iomanip::file_hyperlink(display, target);
 }

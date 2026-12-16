@@ -33,7 +33,7 @@ namespace utils::iomanip { // namespace start
 /* function */
 _nodiscard std::string set_style(std::initializer_list<utils::iomanip::Style> styles);
 _nodiscard std::string reset_style(std::initializer_list<utils::iomanip::ResetStyle> styles);
-_nodiscard std::string existing_file_hyperlink(const std::string& display, const std::string& path); // file_hyperlink to the absolute path, display alone without such a file
+_nodiscard std::string existing_file_hyperlink(const std::string& display, const std::string& path); // file_hyperlink to the absolute path (as a file URI on Windows), display alone without such a file
 bool enable_ansi(void); // Windows: enable the virtual terminal mode of the console (ANSI sequences), Unix: nothing to do (true)
 
 /* internal */

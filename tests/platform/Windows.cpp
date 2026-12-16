@@ -387,3 +387,21 @@ TEST(ProcessDeathTest, DupOutsideStandardFdsIsUndefined) {
         (void)process.spawn("cmd.exe", {"/c", "exit", "0"});
     }, "");
 }
+
+/* --------------------------------- Links --------------------------------- */
+TEST(Hyperlink, ExistingFileIsAUri) {
+    const std::string root = utils::iomanip::file_hyperlink("root", "/C:/");
+
+    // drive letter after a slash, forward slashes
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("root", "C:\\"), root);
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("root", "C:/"), root);
+
+    const std::string file = utils::iomanip::file_hyperlink("f", "/C:/windows/win.ini");
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "C:\\windows\\win.ini"), file);
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "\\\\?\\C:\\windows\\win.ini"), file); // extended length
+
+    // a path without drive: the one the system gives it
+    const std::string drive = std::filesystem::absolute("/").generic_string();
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("root", "/"), utils::iomanip::file_hyperlink("root", "/" + drive));
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "C:\\nowhere\\f"), "f");
+}
