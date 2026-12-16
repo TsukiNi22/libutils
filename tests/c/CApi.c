@@ -153,6 +153,7 @@ static void test_smanip(void)
     CHECK(utils_string_size(out) == 8);
     CHECK(strcmp(utils_smanip_format("<>"), utils_iomanip_reset()) == 0);
     CHECK(strcmp(utils_smanip_demangle("_Z3fooi"), "foo(int)") == 0);
+    CHECK(strcmp(utils_iomanip_existing_file_hyperlink("f", "/nowhere/f"), "f") == 0);
     utils_string_destroy(out);
     utils_codec_destroy(codec);
 }

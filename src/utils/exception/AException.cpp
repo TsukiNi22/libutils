@@ -128,14 +128,7 @@ _cold _nodiscard std::string utils::exception::format(const utils::exception::Ty
 
     // Emplacement information (none for an exception without emplacement: std::exception, ...)
     if (file && file[0] != '\0') {
-        std::string absolutePath = absolute_path(file);
-        bool exists = false;
-        try {
-            exists = !absolutePath.empty() && std::filesystem::exists(absolutePath);
-        } catch (const std::filesystem::filesystem_error&) {exists = false;}
-        oss << utils::iomanip::strong();
-        if (exists) oss << utils::iomanip::file_hyperlink(shorten(file), absolutePath);
-        else oss << shorten(file);
+        oss << utils::iomanip::strong() << utils::iomanip::existing_file_hyperlink(shorten(file), file);
         oss << ":" << line << utils::iomanip::reset();
         if (!module.empty())
             oss << utils::iomanip::color_rgb(100, 100, 100) << " (" << module << ")" << utils::iomanip::reset();

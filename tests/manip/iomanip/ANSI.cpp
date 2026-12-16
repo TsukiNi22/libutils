@@ -19,6 +19,7 @@ File Description:
 
 #include "utils.hpp"
 #include <gtest/gtest.h>
+#include <filesystem>
 #include <unistd.h>
 #include <iostream>
 #include <sstream>
@@ -74,6 +75,15 @@ TEST(ANSI, PrivateModes) {
 TEST(ANSI, Hyperlinks) {
     EXPECT_EQ(utils::iomanip::hyperlink("txt", "https://x.y"), ESC "]8;;https://x.y" ESC "\\txt" ESC "]8;;" ESC "\\");
     EXPECT_EQ(utils::iomanip::file_hyperlink("f", "/tmp/f"), ESC "]8;;file:///tmp/f" ESC "\\f" ESC "]8;;" ESC "\\");
+}
+
+TEST(ANSI, ExistingFileHyperlinks) {
+    const std::string path = std::filesystem::absolute(__FILE__).string();
+
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", path), utils::iomanip::file_hyperlink("f", path));
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "/nowhere/f"), "f");
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", "nowhere/f"), "f");
+    EXPECT_EQ(utils::iomanip::existing_file_hyperlink("f", ""), "f");
 }
 
 TEST(ANSI, SetStyleList) {
