@@ -130,6 +130,9 @@ Une map `id → Setting` (recherche avec un `std::string_view`, sans copie).
 | `assign(value)` | Remplace la valeur (n'importe quel type) |
 | `operator T()` | Conversion implicite (`int n = settings["n"];`) |
 
+> [!NOTE]
+> `utils::arguments::demangle` est un alias déprécié de [`utils::smanip::demangle`](page:smanip#demangle), retiré vers la `v6.0.0`.
+
 ### Conversions {#casts}
 
 | `CastType` | Type C++ | Détecté par `autoCast` |

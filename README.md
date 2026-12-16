@@ -49,6 +49,7 @@ Build requirements (only needed for the [Quick Setup 1](#quick-setup---1-all)):
 | MinGW-w64 (Windows) | GCC `>= 13` | `mingw64-gcc-c++ mingw64-openssl` | `g++-mingw-w64-x86-64` (OpenSSL built by hand) | - |
 | Wine (Windows tests) | - | `wine` | `wine64` | `wine` |
 | GPU driver (`HybridMemory`, runtime) | - | `libcuda` / `ocl-icd` / `vulkan-loader` | `libcuda1` / `ocl-icd-libopencl1` / `libvulkan1` | `nvidia-utils` / `ocl-icd` / `vulkan-icd-loader` |
+| `llvm-symbolizer` (leak trace, runtime) | - | `llvm` | `llvm` | `llvm` |
 
 ## Packages
 
@@ -191,6 +192,20 @@ The library follows the `CMAKE_BUILD_TYPE` of the project. A missing package sto
 | `_Platform` | `utils::platform::` POSIX calls for Unix & Windows |
 | `_Warning` / `_NoWarning` | Enable / disable the deprecation, linker, usage warnings |
 | `UTILS_UNIX` / `UTILS_WINDOWS` | Detected platform (`UTILS_PLATFORM`: `"unix"` / `"windows"`) |
+
+### Memory leak report
+
+The instances still alive at exit are listed. `UTILS_OBSERVER_TRACE=1` (Linux) adds where each was created:
+
+```text
+  1 - Session
+      #1 Session::Session()             leak.cpp:5:7
+      #2 openSession()                  leak.cpp:10:16
+      #3 main                           leak.cpp:20:26
+```
+
+> [!NOTE]
+> `file:line:column` needs `-g` and `llvm-symbolizer`, else `module+0xoffset`. Also `utils::security::observer::trace::enable(true)`.
 
 ## C API
 

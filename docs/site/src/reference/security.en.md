@@ -1,14 +1,14 @@
 +++
 title = "Security"
 summary = "Encryption (AES-256-GCM, RSA OAEP, the common RSA key) and the observers that track the instances and report the memory leaks at exit."
-keywords = "security encryption aes rsa key encrypt decrypt iv tag CommonRSAKey observer notifier memory leak MemoryLeakNotifier utils_aes_key utils_rsa_key utils_observer"
+keywords = "trace UTILS_OBSERVER_TRACE llvm-symbolizer security encryption aes rsa key encrypt decrypt iv tag CommonRSAKey observer notifier memory leak MemoryLeakNotifier utils_aes_key utils_rsa_key utils_observer"
 +++
 
 | Define | Group | Namespace | Headers |
 |---|---|---|---|
 | `_Security` | `_Tools` | `utils::security` | `utils/security/` |
 | `_Encryption` (from `_Security`) | `_Security` | `utils::security::encryption` | `utils/security/encryption/` |
-| `_Observer` (from `_Security`, only a marker) | `_Security` | `utils::security::observer` | `utils/security/observer/` (include them directly) |
+| `_Observer` (from `_Security`) | `_Security` | `utils::security::observer` | `utils/security/observer/` |
 
 > [!IMPORTANT]
 > The encryption needs OpenSSL at the link (`-lssl -lcrypto`, given by `utils::utils` in CMake).
@@ -84,7 +84,7 @@ Most classes of the library inherit `Observer<"Name">`: each instance registers 
 | `UnsafeObserver<"Name">` | Same without lock |
 | `AObserver<"Name", safe_mode>` / `IObserver` | Base classes |
 | `INotifier` / `ANotifier` | `link(id, instance)`, `unlink(id)`, `clear()`, `trigger()` |
-| `MemoryLeakNotifier` | At exit (or on `trigger()`), prints the classes still alive and their count |
+| `MemoryLeakNotifier` | At exit (or on `trigger()`), prints every instance still alive (id and class) |
 | `instances::id_handler()` | Global `IdHandler<std::uint64_t>` of the observers |
 | `instances::notifiers()` | Array of the notifiers (`[0]` = `MemoryLeakNotifier`) |
 
@@ -98,8 +98,8 @@ Inherit it **privately**: `class Server: private utils::security::observer::Obse
 ```
 
 ```cpp
+#define _Observer
 #include <utils/utils.hpp>
-#include <utils/security/observer/Observer.hpp>
 
 class Session: private utils::security::observer::Observer<"Session"> {};
 
@@ -110,6 +110,42 @@ int main(void)
 }
 ```
 
+### Creation trace {#trace}
+
+The report can show where each leaked instance was created (Linux only). Off by default:
+
+| Switch | Effect |
+|---|---|
+| `UTILS_OBSERVER_TRACE=1` | Environment variable (any value but `0`), ignored by a setuid program |
+| `trace::enable(true)` | For the instances created from now on |
+| `trace::enable(false)` | Stops the capture, the traces already taken are still shown |
+
+```text
+[WARNING] Memory leak detected (origin: ./leak)
+-- At least one instance wasn't properly closed --
+  1 - Session
+      #1 Session::Session()             leak.cpp:5:7
+      #2 openSession()                  leak.cpp:10:16
+      #3 main                           leak.cpp:20:26
+```
+
+The place is a clickable link to the file.
+
+| Name (`utils::security::observer`) | Description |
+|---|---|
+| `Trace` | Raw addresses of one creation (24 frames at most) |
+| `trace::Frame` | `{function, place, file}` |
+| `trace::Cache` | An address is translated once |
+| `trace::enabled()`, `trace::enable(status)` | Read / change the switch |
+| `trace::capture()` | Call stack of the caller |
+| `trace::format(trace, cache)` | One line per frame, up to the `main` |
+
+> [!IMPORTANT]
+> `file:line:column` needs `-g` on your program and `llvm-symbolizer` in the `PATH`, else `module+0xoffset` without link.
+
+> [!NOTE]
+> A copy has its own trace, a moved instance keeps the one of its creation. `ANotifier` holds the traces: rebuild a project that inherits it.
+
 ## In C {#in-c}
 
 | C++ | C |
@@ -118,6 +154,7 @@ int main(void)
 | `RSAKey` / `CommonRSAKey` | `utils_rsa_key_t*`: `utils_rsa_key_create()` then `utils_rsa_key_generate`, or `utils_rsa_key_create_common(path)` (`NULL` = `~/.ssh/common`) |
 | `encrypt` / `decrypt` | `utils_aes_key_encrypt(key, in, size, data, out)`, `utils_rsa_key_encrypt(key, in, size, out)`... into a `utils_string_t*` ([SManip](page:smanip#in-c)) |
 | `Observer<"Name">` | `utils_observer_t*`: `utils_observer_create(instance, safe_mode)`; an observer never destroyed is reported as a leak; `utils_observer_trigger()` reports now |
+| `trace::enable` / `trace::enabled` | `utils_observer_trace_enable(status)` / `utils_observer_trace_enabled()` |
 
 ```c
 #define _Encryption

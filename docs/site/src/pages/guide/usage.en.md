@@ -41,7 +41,7 @@ int main(void)
 `#include <utils.hpp>` is the same as `<utils/utils.hpp>` (a redirection, with a message when `utils/utils.hpp` can't be found). From C the root header is `<utils.h>`: see [Use libutils from C](page:c-api).
 
 > [!IMPORTANT]
-> Always include the root header, never a libutils header one by one. The only exception: the [observers](page:security#observer) (`<utils/security/observer/Observer.hpp>`...).
+> Always include the root header, never a libutils header one by one.
 
 ## Sections {#sections}
 

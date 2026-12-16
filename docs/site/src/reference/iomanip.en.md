@@ -1,7 +1,7 @@
 +++
 title = "IOManip"
 summary = "Functions returning the ANSI escape sequences (styles, colors, cursor, screen, modes, links) and readers of the terminal reports."
-keywords = "iomanip ansi escape sequence color style bold underline cursor screen clear hyperlink mouse report enable_ansi utils_iomanip"
+keywords = "iomanip ansi escape sequence color style bold underline cursor screen clear hyperlink mouse report existing_file_hyperlink enable_ansi utils_iomanip"
 +++
 
 | Define | Group | Namespace | Headers |
@@ -47,7 +47,11 @@ Functions returning the ANSI escape sequences (to write on a terminal) and reade
 | `scroll_up(n)`, `scroll_down(n)` | Scroll |
 | `save_screen()`, `load_screen()` | Alternate screen |
 | `hyperlink(display, link)`, `file_hyperlink(display, path)` | Clickable links (OSC 8) |
+| `existing_file_hyperlink(display, path)` | `file_hyperlink` to the absolute path, `display` alone without such a file |
 | `esc()`, `csi(code)` | Raw `ESC` / `ESC[` + code |
+
+> [!NOTE]
+> The links are written even when the output is not a terminal (file, pipe).
 
 ## Modes {#modes}
 
