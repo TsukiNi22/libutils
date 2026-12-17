@@ -102,7 +102,7 @@ class Scheduler: private utils::security::observer::Observer<"Scheduler"> {
         Scheduler(Scheduler&& other) = delete;
 
         // ----------- Destructor --------- //
-        ~Scheduler() = default;
+        virtual ~Scheduler() = default;
 };
 
 } // namespace end

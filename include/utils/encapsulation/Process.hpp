@@ -110,7 +110,7 @@ class Process: private utils::security::observer::Observer<"Process"> {
         Process(Process&& other): utils::security::observer::Observer<"Process">(std::move(other)), _pipes{std::move(other._pipes)}, _dups{std::move(other._dups)}, _pid{std::exchange(other._pid, -1)}, _handle{std::exchange(other._handle, nullptr)} {};
 
         // ----------- Destructor --------- //
-        ~Process() // only the parent kill the child
+        virtual ~Process() // only the parent kill the child
         {
             if (this->_pid > 0) {try {this->kill();} catch (...) {}}
             this->clear();

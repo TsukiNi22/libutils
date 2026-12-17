@@ -108,7 +108,7 @@ class Server: private utils::security::observer::Observer<"Server"> {
         Server(Server&& other) = delete;
 
         // ----------- Destructor --------- //
-        ~Server() {this->kill(); for (const int epfd: this->_retired) utils::platform::close(epfd);};
+        virtual ~Server() {this->kill(); for (const int epfd: this->_retired) utils::platform::close(epfd);};
 };
 
 } // namespace end

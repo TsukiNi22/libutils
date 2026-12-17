@@ -62,7 +62,7 @@ class Freezable: private utils::security::observer::Observer<"Freezable"> {
         Freezable(Freezable&& other): _frozen{other._frozen.load()} {};
 
         // ----------- Destructor --------- //
-        ~Freezable() = default;
+        virtual ~Freezable() = default;
 };
 
 } // namespace end

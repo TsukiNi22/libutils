@@ -69,7 +69,7 @@ class Dup: private utils::security::observer::Observer<"Dup"> {
         Dup(Dup&& other): _origin{other._origin}, _clone{other._clone} {other.clear();};
 
         // ----------- Destructor --------- //
-        ~Dup() = default;
+        virtual ~Dup() = default;
 };
 
 } // namespace end

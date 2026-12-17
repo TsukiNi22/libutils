@@ -71,7 +71,7 @@ class Poll: private utils::security::observer::Observer<"Poll"> {
         Poll(Poll&& other): _fd{other._fd}, _registered{std::move(other._registered)} {other._fd = -1;};
 
         // ----------- Destructor --------- //
-        ~Poll() {this->close();};
+        virtual ~Poll() {this->close();};
 };
 
 } // namespace end

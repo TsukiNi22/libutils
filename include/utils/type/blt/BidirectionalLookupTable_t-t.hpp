@@ -128,7 +128,7 @@ class BidirectionalLookupTable: public utils::type::Freezable, private utils::se
         BidirectionalLookupTable(BidirectionalLookupTable&& other) = default;
 
         // ----------- Destructor --------- //
-        ~BidirectionalLookupTable() = default;
+        virtual ~BidirectionalLookupTable() = default;
 };
 
 } // namespace end

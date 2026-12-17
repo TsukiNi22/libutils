@@ -73,7 +73,7 @@ class Pipe: private utils::security::observer::Observer<"Pipe"> {
         Pipe(Pipe&& other): _fds{other._fds} {other.clear();};
 
         // ----------- Destructor --------- //
-        ~Pipe() {this->close();};
+        virtual ~Pipe() {this->close();};
 };
 
 } // namespace end
