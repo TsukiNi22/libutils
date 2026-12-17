@@ -291,8 +291,6 @@ template&lt;utils::smanip::FixedString instance&gt; class Observer: public utils
     ~Observer() = default;
 };</code></pre><h3 id="h-security-observer-observermode-hpp"><code>utils/security/observer/ObserverMode.hpp</code></h3><p>Mode of the observers: enabled, or removed with _NoObserver (default outside Debug &amp; Asan) The code and the library linked must use the same one, checked at the link</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">#define OBSERVER_MODE_SYMBOL libutils_observer_mismatch__library_built_with_observers__remove_D_NoObserver
 #define OBSERVER_MODE_SYMBOL libutils_observer_mismatch__library_built_without_observers__add_D_NoObserver
-#define OBSERVER_MODE_KEEP [[gnu::used, gnu::retain]]
-#define OBSERVER_MODE_KEEP [[gnu::used]]
 
 // global
 extern "C" const char OBSERVER_MODE_SYMBOL;
@@ -467,8 +465,6 @@ template&lt;utils::smanip::FixedString instance&gt; class Observer: public utils
     ~Observer() = default;
 };</code></pre><h3 id="h-security-observer-observermode-hpp"><code>utils/security/observer/ObserverMode.hpp</code></h3><p>Mode of the observers: enabled, or removed with _NoObserver (default outside Debug &amp; Asan) The code and the library linked must use the same one, checked at the link</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">#define OBSERVER_MODE_SYMBOL libutils_observer_mismatch__library_built_with_observers__remove_D_NoObserver
 #define OBSERVER_MODE_SYMBOL libutils_observer_mismatch__library_built_without_observers__add_D_NoObserver
-#define OBSERVER_MODE_KEEP [[gnu::used, gnu::retain]]
-#define OBSERVER_MODE_KEEP [[gnu::used]]
 
 // global
 extern "C" const char OBSERVER_MODE_SYMBOL;
