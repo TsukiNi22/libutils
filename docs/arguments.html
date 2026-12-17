@@ -10,7 +10,7 @@
 <a class="skip-link" href="#main" data-i18n>Skip to the content</a>
 <header class="topbar">
   <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Open the navigation" data-i18n-aria-label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true"><!-- default logo: replace with the project logo (inline SVG, currentColor) --><rect x="4" y="4" width="18" height="22" rx="3" fill="currentColor" opacity=".35"/><rect x="9" y="7" width="18" height="22" rx="3" fill="currentColor"/><path d="M13 14h10M13 18h10M13 22h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg><span class="repo-name">libutils</span><span class="ver repo-version">v5.2.1-pre</span></a>
+  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true"><!-- default logo: replace with the project logo (inline SVG, currentColor) --><rect x="4" y="4" width="18" height="22" rx="3" fill="currentColor" opacity=".35"/><rect x="9" y="7" width="18" height="22" rx="3" fill="currentColor"/><path d="M13 14h10M13 18h10M13 22h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg><span class="repo-name">libutils</span><span class="ver repo-version">v5.3.0-pre</span></a>
   <nav class="tabs" aria-label="Pages" hidden></nav>
   <span class="spacer"></span>
   <div class="top-actions">
@@ -183,7 +183,7 @@ class ArgParser: private utils::security::observer::Observer&lt;"ArgParser"&gt; 
     const std::unordered_map&lt;std::string, utils::arguments::Option&gt;&amp; getOptions(void) const _lifetimebound;
     const std::unordered_map&lt;std::string, utils::arguments::Flag&gt;&amp; getFlags(void) const _lifetimebound;
     ArgParser(const std::string&amp; binary = "[None]", const std::string&amp; description = "...");
-    ~ArgParser() = default;
+    virtual ~ArgParser() = default;
 };</code></pre><h3 id="h-arguments-argparsertype-hpp"><code>utils/arguments/ArgParserType.hpp</code></h3><p>Declaration of the ArgParser type for void &amp; non void function</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::arguments
 struct ParsedUsageFull {
     std::string id; // empty -&gt; nothing
@@ -251,7 +251,7 @@ class Settings: private utils::security::observer::Observer&lt;"Settings"&gt; {
     const utils::arguments::Setting&amp; operator[](std::string_view id) const;
     Settings() = default;
     Settings(Settings&amp;&amp; other) = default;
-    ~Settings() = default;
+    virtual ~Settings() = default;
 };</code></pre><h3 id="h-arguments-settingsdefine-hpp"><code>utils/arguments/SettingsDefine.hpp</code></h3><p>Enum &amp; Include handling used in settings handling</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::arguments
 using float16_t = std::float16_t;
 using float32_t = std::float32_t;
@@ -300,7 +300,7 @@ class ArgParser: private utils::security::observer::Observer&lt;"ArgParser"&gt; 
     const std::unordered_map&lt;std::string, utils::arguments::Option&gt;&amp; getOptions(void) const _lifetimebound;
     const std::unordered_map&lt;std::string, utils::arguments::Flag&gt;&amp; getFlags(void) const _lifetimebound;
     ArgParser(const std::string&amp; binary = "[None]", const std::string&amp; description = "...");
-    ~ArgParser() = default;
+    virtual ~ArgParser() = default;
 };</code></pre><h3 id="h-arguments-argparsertype-hpp"><code>utils/arguments/ArgParserType.hpp</code></h3><p>Declaration of the ArgParser type for void &amp; non void function</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::arguments
 struct ParsedUsageFull {
     std::string id; // empty -&gt; nothing
@@ -368,7 +368,7 @@ class Settings: private utils::security::observer::Observer&lt;"Settings"&gt; {
     const utils::arguments::Setting&amp; operator[](std::string_view id) const;
     Settings() = default;
     Settings(Settings&amp;&amp; other) = default;
-    ~Settings() = default;
+    virtual ~Settings() = default;
 };</code></pre><h3 id="h-arguments-settingsdefine-hpp"><code>utils/arguments/SettingsDefine.hpp</code></h3><p>Enum &amp; Include handling used in settings handling</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::arguments
 using float16_t = std::float16_t;
 using float32_t = std::float32_t;
@@ -580,7 +580,7 @@ _nodiscard _nothrow _null_terminated_string_arg(2) bool utils_settings_is_wstrin
 _nodiscard _nothrow _null_terminated_string_arg(2) int utils_settings_get_bytes(const utils_settings_t* settings, const char* id, const void** data, size_t* size);
 _nodiscard _nothrow _null_terminated_string_arg(2) bool utils_settings_is_bytes(const utils_settings_t* settings, const char* id);</code></pre></div></section><nav class="pager"><a href="cli.html"><span data-i18n>Previous</span><span data-lang="en">Cli</span><span data-lang="fr">Cli</span></a><a class="next" href="network.html"><span data-i18n>Next</span><span data-lang="en">Network</span><span data-lang="fr">Network</span></a></nav></main>
 </div>
-<footer class="site">libutils v5.2.1-pre · 793d081 · docs</footer>
+<footer class="site">libutils v5.3.0-pre · 3dc77e0 · docs</footer>
 <script src="site.js"></script>
 <script src="search-index.js" defer></script>
 </body>

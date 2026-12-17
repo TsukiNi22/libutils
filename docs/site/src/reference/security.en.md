@@ -1,7 +1,7 @@
 +++
 title = "Security"
 summary = "Encryption (AES-256-GCM, RSA OAEP, the common RSA key) and the observers that track the instances and report the memory leaks at exit."
-keywords = "trace UTILS_OBSERVER_TRACE llvm-symbolizer security encryption aes rsa key encrypt decrypt iv tag CommonRSAKey observer notifier memory leak MemoryLeakNotifier utils_aes_key utils_rsa_key utils_observer"
+keywords = "trace UTILS_OBSERVER_TRACE llvm-symbolizer security encryption aes rsa key encrypt decrypt iv tag CommonRSAKey observer notifier memory leak MemoryLeakNotifier utils_aes_key utils_rsa_key utils_observer _NoObserver UTILS_OBSERVER"
 +++
 
 | Define | Group | Namespace | Headers |
@@ -78,6 +78,9 @@ An `RSAKey` loaded from files shared by both sides (used by the EETP handshake, 
 
 Most classes of the library inherit `Observer<"Name">`: each instance registers an id in a global handler, and the **memory leak notifier** reports the instances still alive when the program ends.
 
+> [!IMPORTANT]
+> `Debug` and `Asan` builds only: see [Without observers](#disabled).
+
 | Class | Description |
 |---|---|
 | `Observer<"Name">` | Tracks the instances of a class (thread safe) |
@@ -109,6 +112,35 @@ int main(void)
     return 0;
 }
 ```
+
+### Without observers {#disabled}
+
+The observers exist in `Debug` and `Asan` only: the Optimized library (`libutils-op`, `mingw64-libutils-op`) is built with `_NoObserver`.
+
+| `-DUTILS_OBSERVER=` (build from the sources) | Observers |
+|---|---|
+| `AUTO` (default) | In `Debug` and `Asan` |
+| `ON` | In every build type |
+| `OFF` | In none |
+
+With `_NoObserver`:
+
+- `Observer` and `UnsafeObserver` are empty classes: no id, no registration, no report, no trace.
+- The notifiers and the `trace` functions stay callable and report nothing.
+- The C functions do nothing: `utils_observer_create` gives an inert handle (`NULL` only on a real error), `utils_observer_trigger` returns `UTILS_OK`, `utils_observer_trace_enabled` returns `false`.
+
+`utils::utils` gives the define to your code. A C++ program linked by hand to `libutils.a` needs `-D_NoObserver`; a mismatch with the library stops the link:
+
+```text
+undefined reference to `libutils_observer_mismatch__library_built_without_observers__add_D_NoObserver'
+```
+
+The other direction names `..._built_with_observers__remove_D_NoObserver`. A C program needs no define. The warning `OBSERVER_MISSING_WARNING` ([Warnings](page:warnings)) tells when the observers are disabled.
+
+The observed classes are smaller without observers (`Vector2<int>`: 40 bytes, 16 without). The classes meant to be inherited keep a `virtual` destructor in both modes.
+
+> [!WARNING]
+> `Cli`, `Setting` and `Matrix` are not polymorphic without observers: never delete a class derived from one of them through its base.
 
 ### Creation trace {#trace}
 

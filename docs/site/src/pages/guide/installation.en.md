@@ -48,7 +48,7 @@ sudo pacman -S libutils         # Arch Linux
 | `libutils` | The default packages: `libutils-dev` + `libutils-op` |
 | `libutils-dev` | Every header and the global CMake configuration (requires `openssl-devel` / `libssl-dev`) |
 | `libutils-dev-op` / `-dev-db` / `-dev-as` | CMake configuration of the optimized / debug / asan library |
-| `libutils-op` | Library built with the optimization options (`libutils.a`) |
+| `libutils-op` | Library built with the optimization options (`libutils.a`, no observer) |
 | `libutils-db` | Library built with the debug options (`libutils_debug.a`, for debugging only) |
 | `libutils-as` | Library built with AddressSanitizer (`libutils_asan.a`, for debugging only) |
 
@@ -83,10 +83,11 @@ cp -r include/* build/generated/* <your_project>/include/
 cp build/libutils.a <your_project>/libs/
 ```
 
-Then compile with `-I<your_project>/include/ -L<your_project>/libs/ -lutils -lssl -lcrypto`, or in CMake:
+Then compile with `-D_NoObserver -I<your_project>/include/ -L<your_project>/libs/ -lutils -lssl -lcrypto` (`_NoObserver`: the library copied is the optimized one), or in CMake:
 
 ```cmake
 find_package(OpenSSL REQUIRED)
+target_compile_definitions(${TARGET} PRIVATE _NoObserver)
 target_include_directories(${TARGET} PRIVATE include)
 target_link_directories(${TARGET} PRIVATE ${CMAKE_SOURCE_DIR}/libs/)
 target_link_libraries(${TARGET} PRIVATE utils OpenSSL::SSL OpenSSL::Crypto)

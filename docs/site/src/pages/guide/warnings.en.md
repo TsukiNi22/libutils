@@ -3,7 +3,7 @@ title = "Warnings"
 summary = "Enable or disable the compile time warnings of libutils, all together, by domain or one by one."
 section = "guide"
 order = 40
-keywords = "warning attribute nodiscard unused result access format lifetimebound _Warning _NoWarning DEPRECATED_WARNING BACKWARD_COMPATIBILITY_WARNING LINKER_WARNING USAGE_WARNING NO_ migration deprecated"
+keywords = "warning attribute nodiscard unused result access format lifetimebound _Warning _NoWarning DEPRECATED_WARNING BACKWARD_COMPATIBILITY_WARNING LINKER_WARNING USAGE_WARNING NO_ migration deprecated MISSING_WARNING"
 +++
 
 By default every warning of the library is disabled, except the forced ones (a missing header file, a fatal one). They are chosen with defines, before the include or for the whole project (`add_definitions(-D_NoWarning)`).
@@ -31,6 +31,7 @@ warning disable:               NO_<warning>
 | Backward compatibility | `BACKWARD_COMPATIBILITY_WARNING` | Use of a renamed / old API kept for compatibility (`_migration(x, y, z)`, `_legacy`) |
 | Linker | `LINKER_WARNING` | Dependencies needed at the link, such as `-lssl -lcrypto` for the encryption |
 | Usage | `USAGE_WARNING` | Things to use carefully (promises needed for custom things...) |
+| Missing | `MISSING_WARNING` | Something removed from the build: the observers |
 
 ## One by one {#individual}
 
@@ -41,6 +42,7 @@ warning disable:               NO_<warning>
 | AES Key | Linker | `AESKEY_LINKER_WARNING` |
 | Fatal Exception | Usage | `FATALEXCEPTION_USAGE_WARNING` |
 | EETP Parser | Usage | `EETPPARSER_USAGE_WARNING` |
+| Observer | Missing | `OBSERVER_MISSING_WARNING` |
 
 ## Attributes {#attributes}
 

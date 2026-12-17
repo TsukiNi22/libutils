@@ -91,6 +91,6 @@ L'API C n'est pas une seconde implémentation : chaque `CApi.h` déclare des fon
 - Chaque erreur est une exception (`utils::exception::*Exception`) avec un code de [Exceptions](page:exception#codes) ; attrapez `const utils::exception::IException&`. Le modèle est sur [Erreurs](page:errors).
 - Beaucoup de méthodes prennent un booléen `failsafe` (afficher un avertissement au lieu de lever une exception) ou un booléen `safe_mode` (verrou, thread safe).
 - Les hooks de vérification renvoient `std::optional<std::string>` : `std::nullopt` = valide, une chaîne = le message d'erreur.
-- La plupart des classes sont déplaçables mais pas copiables, et sont suivies par un [observer](page:security#observer) (rapport des fuites mémoire à la sortie).
+- La plupart des classes sont déplaçables mais pas copiables, et sont suivies par un [observer](page:security#observer) (rapport des fuites mémoire à la sortie, en `Debug` et `Asan`).
 - Chaque classe a la même API sous Unix et Windows : seul un appel sans équivalent Windows lève une `FatalException` (`UndefinedCall`).
 - Les noms suivent un seul style : classes en `PascalCase`, méthodes en `camelCase`, fonctions outils en `snake_case`, membres `_camelCase`, macros `UPPER_CASE` ; l'API C est `utils_<section>_<name>` et `C_API_<SECTION>_<NAME>`.

@@ -8,7 +8,7 @@
 </p>
 
 > [!TIP]
-> Documentation [tsukini22.github.io/libutils](https://tsukini22.github.io/libutils/docs/) (v5.2.1-pre, EN / FR), [wiki](https://github.com/TsukiNi22/libutils/wiki), [project graph](https://tsukini22.github.io/libutils/docs/graph.html).
+> Documentation [tsukini22.github.io/libutils](https://tsukini22.github.io/libutils/docs/) (v5.3.0-pre, EN / FR), [wiki](https://github.com/TsukiNi22/libutils/wiki), [project graph](https://tsukini22.github.io/libutils/docs/graph.html).
 
 C++20 utility library (`utils::`): exceptions, verbose, CLI, arguments, network, IPC, GPU memory, encryption, types.
 Also callable from C (`<utils.h>`), on Unix and on Windows (MinGW-w64).
@@ -65,7 +65,7 @@ Same names and content as RPM (Fedora), DEB (Debian/Ubuntu) and Arch (pacman).
 | `libutils-dev-op` | CMake configuration of `libutils-op` |
 | `libutils-dev-db` | CMake configuration of `libutils-db` |
 | `libutils-dev-as` | CMake configuration of `libutils-as` |
-| `libutils-op` | Optimized library |
+| `libutils-op` | Optimized library (no observer) |
 | `libutils-db` | Debug library (debugging only) |
 | `libutils-as` | AddressSanitizer library (debugging only) |
 
@@ -77,7 +77,7 @@ Windows, installed in the MinGW sysroot ([`readme/windows.md`](readme/windows.md
 | `mingw64-libutils-dev` | Headers and CMake configuration (requires MinGW OpenSSL) |
 | `mingw64-libutils-dev-op` | CMake configuration of `mingw64-libutils-op` |
 | `mingw64-libutils-dev-db` | CMake configuration of `mingw64-libutils-db` |
-| `mingw64-libutils-op` | Optimized Windows library |
+| `mingw64-libutils-op` | Optimized Windows library (no observer) |
 | `mingw64-libutils-db` | Debug Windows library (no asan with MinGW) |
 
 ## Quick Setup - 1 (all)
@@ -171,6 +171,9 @@ The library follows the `CMAKE_BUILD_TYPE` of the project. A missing package sto
 | `Asan` | `libutils_asan.a` | `libutils-as` | none (use `Debug`) |
 | anything else | `libutils.a` | `libutils-op` | `mingw64-libutils-op` |
 
+> [!IMPORTANT]
+> `libutils.a` has no observer. C++ code linked to it without `utils::utils` needs `-D_NoObserver`.
+
 ```cpp
 #define _Utils          // every section (or only the needed ones: _Network, _Cli, ...)
 #include <utils.hpp>    // same as <utils/utils.hpp>
@@ -190,12 +193,13 @@ The library follows the `CMAKE_BUILD_TYPE` of the project. A missing package sto
 | `_Algorithms` | `utils::algorithms::` `c2dmp-hsm`, `s.o.s` |
 | `_Security` | `utils::security::` AES, RSA, observers |
 | `_Platform` | `utils::platform::` POSIX calls for Unix & Windows |
-| `_Warning` / `_NoWarning` | Enable / disable the deprecation, linker, usage warnings |
+| `_Warning` / `_NoWarning` | Enable / disable the deprecation, linker, usage, missing warnings |
+| `_NoObserver` | Empty observers, set outside `Debug` & `Asan` |
 | `UTILS_UNIX` / `UTILS_WINDOWS` | Detected platform (`UTILS_PLATFORM`: `"unix"` / `"windows"`) |
 
 ### Memory leak report
 
-The instances still alive at exit are listed. `UTILS_OBSERVER_TRACE=1` (Linux) adds where each was created:
+In `Debug` and `Asan`, the instances still alive at exit are listed. `UTILS_OBSERVER_TRACE=1` (Linux) adds where each was created:
 
 ```text
   1 - Session
@@ -206,6 +210,8 @@ The instances still alive at exit are listed. `UTILS_OBSERVER_TRACE=1` (Linux) a
 
 > [!NOTE]
 > `file:line:column` needs `-g` and `llvm-symbolizer`, else `module+0xoffset`. Also `utils::security::observer::trace::enable(true)`.
+
+Build from the sources with `-DUTILS_OBSERVER=ON` to keep the observers in every build type (`OFF`: none).
 
 ## C API
 

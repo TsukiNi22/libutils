@@ -19,7 +19,7 @@ The words used across the library and this documentation.
 | Restriction | The types a code accepts |
 | `failsafe` | A parameter that turns an error into a printed warning |
 | `safe_mode` | A parameter that takes a lock (thread safe call) |
-| Observer | A base class that tracks the instances of a class; the memory leak notifier reports the ones still alive at exit. [Security](page:security#observer) |
+| Observer | A base class that tracks the instances of a class; the memory leak notifier reports the ones still alive at exit (`Debug` and `Asan` only). [Security](page:security#observer) |
 | Migration / legacy | An old API kept for a time (`_migration(x, y, z)`, removed around that version) or for good (`_legacy`) |
 
 ## Network and IPC {#network-ipc}

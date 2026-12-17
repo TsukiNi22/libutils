@@ -17,7 +17,7 @@ Les mots utilisés dans la bibliothèque et dans cette documentation.
 | Restriction | Les types qu'un code accepte |
 | `failsafe` | Un paramètre qui transforme une erreur en avertissement affiché |
 | `safe_mode` | Un paramètre qui prend un verrou (appel thread safe) |
-| Observer | Une classe de base qui suit les instances d'une classe ; le notificateur de fuites mémoire signale celles encore vivantes à la sortie. [Security](page:security#observer) |
+| Observer | Une classe de base qui suit les instances d'une classe ; le notificateur de fuites mémoire signale celles encore vivantes à la sortie (`Debug` et `Asan` seulement). [Security](page:security#observer) |
 | Migration / legacy | Une ancienne API gardée un temps (`_migration(x, y, z)`, supprimée vers cette version) ou pour de bon (`_legacy`) |
 
 ## Réseau et IPC {#network-ipc}
