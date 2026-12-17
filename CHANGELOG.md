@@ -20,6 +20,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [pre-release] (empty)
 
+## [v5.3.0-pre] - 2026-12-17
+> [!IMPORTANT]
+> The Optimized library (`libutils-op`, `mingw64-libutils-op`) has no observer anymore. Rebuild every project using libutils. C++ code linked to it by hand now needs `-D_NoObserver`.
+
+### Changed
+- **[MAJOR]** Observers are removed outside `Debug` and `Asan`: no memory leak report and no creation trace with the Optimized library (`_NoObserver`, given by `utils::utils`)
+- **[MAJOR]** C++ code linked by hand to the Optimized `libutils.a` without `-D_NoObserver` fails to link (`libutils_observer_mismatch__library_built_without_observers__add_D_NoObserver`)
+- **[MAJOR]** Layout without observers: the observed classes are smaller (`Vector2<int>`: 40 -> 16 bytes), no object can be shared between the two modes
+- `utils::cli::Cli`, `utils::arguments::Setting` and `utils::type::Matrix` are not polymorphic without observers: never delete a class derived from one of them through its base
+- The destructors of the classes meant to be inherited are explicitly `virtual`, in both modes: `ArgParser`, `Settings`, `Client`, `Server`, `Cluster`, `Middlewares`, `LoadBalancer`, `Scheduler`, `HybridMemory`, `Dup`, `Pipe`, `Poll`, `Process`, `SharedMemory`, `SharedObject`, `BidirectionalLookupTable`, `Freezable`, `Worker`
+- Without observers the C `utils_observer_*` functions do nothing: `utils_observer_create` gives an inert handle and `utils_observer_trace_enabled` returns `false` (the same program runs in both modes)
+
+### Fixed
+- A `find_package(utils)` project built in another type than `Debug`, `Asan` or `Optimized` (`Release`, none...) was linked with `libutils_asan.a` when the asan package was installed: it now uses the Optimized library
+
+### Added
+- CMake option `UTILS_OBSERVER`: `AUTO` (default, observers in `Debug` and `Asan` only), `ON` or `OFF`
+- Define `_NoObserver`: `Observer` and `UnsafeObserver` are empty classes
+- Link error when a program and the library don't have the same observer mode (`libutils_observer_mismatch__...`)
+- Warning domain `MISSING_WARNING` (`OBSERVER_MISSING_WARNING`, part of `_Warning`): the observers are disabled
+
 ## [v5.2.1-pre] - 2026-12-16
 > [!NOTE]
 > First packages of the changes of v5.2.0-pre: its Windows unit tests failed, so it has no release.
@@ -465,7 +486,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial version of the utils library with multiple tools (see [README-1.0.0](https://github.com/TsukiNi22/libutils/blob/v1.0.0/README.md) for more details)
 
-[pre-release]: https://github.com/TsukiNi22/libutils/compare/v5.2.1-pre...HEAD
+[pre-release]: https://github.com/TsukiNi22/libutils/compare/v5.3.0-pre...HEAD
+[v5.3.0-pre]: https://github.com/TsukiNi22/libutils/compare/v5.2.1-pre...v5.3.0-pre
 [v5.2.1-pre]: https://github.com/TsukiNi22/libutils/compare/v5.2.0-pre...v5.2.1-pre
 [v5.2.0-pre]: https://github.com/TsukiNi22/libutils/compare/v5.1.1-pre...v5.2.0-pre
 [v5.1.1-pre]: https://github.com/TsukiNi22/libutils/compare/v5.1.0-pre...v5.1.1-pre
