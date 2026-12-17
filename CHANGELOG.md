@@ -20,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [pre-release] (empty)
 
+## [v5.3.1-pre] - 2026-12-17
+### Changed
+- The check of the observer mode of a project (`_NoObserver` or not) is the same on every platform: one constructor with a `volatile` pointer, the link error message is unchanged
+- `OBSERVER_MODE_KEEP` and the `#ifdef __ELF__` branch of `ObserverMode.hpp` are removed (internal, no API or behavior change)
+
 ## [v5.3.0-pre] - 2026-12-17
 > [!IMPORTANT]
 > The Optimized library (`libutils-op`, `mingw64-libutils-op`) has no observer anymore. Rebuild every project using libutils. C++ code linked to it by hand now needs `-D_NoObserver`.
