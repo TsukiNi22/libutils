@@ -112,7 +112,7 @@ class Middlewares<T, void>: private utils::security::observer::Observer<"Middlew
         };
 
         // ----------- Destructor --------- //
-        ~Middlewares() = default;
+        virtual ~Middlewares() = default;
 };
 
 } // namespace end

@@ -273,7 +273,7 @@ class HybridMemory: private utils::security::observer::Observer<"HybridMemory"> 
         };
 
         // ----------- Destructor --------- //
-        ~HybridMemory() noexcept {this->release_();}; // release the memory
+        virtual ~HybridMemory() noexcept {this->release_();}; // release the memory
 };
 
 } // namespace end

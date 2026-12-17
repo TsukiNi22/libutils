@@ -93,7 +93,7 @@ class Client: private utils::security::observer::Observer<"Client"> {
         Client(Client&& other) = delete;
 
         // ----------- Destructor --------- //
-        ~Client() {this->kill(); for (const int epfd: this->_retired) utils::platform::close(epfd);};
+        virtual ~Client() {this->kill(); for (const int epfd: this->_retired) utils::platform::close(epfd);};
 };
 
 } // namespace end

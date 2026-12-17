@@ -245,7 +245,7 @@ class Settings: private utils::security::observer::Observer<"Settings"> {
         Settings(Settings&& other) = default;
 
         // ----------- Destructor --------- //
-        ~Settings() = default;
+        virtual ~Settings() = default;
 };
 
 } // namespace end

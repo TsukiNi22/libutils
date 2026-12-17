@@ -201,7 +201,7 @@ class LoadBalancer: private utils::security::observer::Observer<"LoadBalancer"> 
         LoadBalancer(LoadBalancer&& other) = delete; // the threads keep a pointer on this
 
         // ----------- Destructor --------- //
-        ~LoadBalancer() = default;
+        virtual ~LoadBalancer() = default;
 };
 
 } // namespace end

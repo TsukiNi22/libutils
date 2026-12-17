@@ -82,7 +82,7 @@ class Cluster: private utils::security::observer::Observer<"Cluster"> {
         Cluster(Cluster&& other) = default;
 
         // ----------- Destructor --------- //
-        ~Cluster() = default;
+        virtual ~Cluster() = default;
 };
 
 } // namespace end

@@ -110,7 +110,7 @@ class BidirectionalLookupTable<T, T, Hash, Hash, Equal, Equal>: public utils::ty
         BidirectionalLookupTable(BidirectionalLookupTable&& other) = default;
 
         // ----------- Destructor --------- //
-        ~BidirectionalLookupTable() = default;
+        virtual ~BidirectionalLookupTable() = default;
 };
 
 } // namespace end

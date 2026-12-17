@@ -77,7 +77,7 @@ class SharedObject: private utils::security::observer::Observer<"SharedObject"> 
         SharedObject(SharedObject&& other): _lib{other._lib}, _path{other._path} {other._lib = nullptr; other._path.clear();};
 
         // ----------- Destructor --------- //
-        ~SharedObject() noexcept;
+        virtual ~SharedObject() noexcept;
 };
 
 } // namespace end

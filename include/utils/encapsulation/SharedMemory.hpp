@@ -350,7 +350,7 @@ class SharedMemory: private utils::security::observer::Observer<"SharedMemory"> 
         SharedMemory(SharedMemory&& other) = delete;
 
         // ----------- Destructor --------- //
-        ~SharedMemory() {this->close();};
+        virtual ~SharedMemory() {this->close();};
 };
 
 } // namespace end

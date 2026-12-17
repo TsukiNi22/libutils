@@ -161,7 +161,7 @@ class ArgParser: private utils::security::observer::Observer<"ArgParser"> {
         ArgParser(ArgParser&& other) = delete;
 
         // ----------- Destructor --------- //
-        ~ArgParser() = default;
+        virtual ~ArgParser() = default;
 };
 
 } // namespace end

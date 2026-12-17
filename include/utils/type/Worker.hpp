@@ -55,7 +55,7 @@ class Worker: private utils::security::observer::Observer<"Worker"> {
         Worker(Worker&& other): _workingStatus{other.isWorking()} {other.setWorkingStatus(false);};
 
         // ----------- Destructor --------- //
-        ~Worker() = default;
+        virtual ~Worker() = default;
 };
 
 } // namespace end
