@@ -18,6 +18,7 @@ File Description:
 \**************************************************************/
 
 #include "tools/Sanitizer.hpp"
+#include "tools/Observer.hpp"
 #include "tools/TempDir.hpp"
 #include "utils.hpp"
 #include <gtest/gtest.h>
@@ -77,6 +78,7 @@ static std::string report_(void)
 
 TEST_F(ObserverTraceTest, ReportUnchangedWhenOff)
 {
+    SKIP_WITHOUT_OBSERVERS();
     utils::security::observer::trace::enable(false);
     const std::unique_ptr<Traced> instance(new Traced());
 
@@ -149,6 +151,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, ReportsTheCreationPlace)
     {
+        SKIP_WITHOUT_OBSERVERS();
         utils::security::observer::trace::enable(true);
         const int line = __LINE__ + 1;
         const std::unique_ptr<Traced> instance(new Traced());
@@ -164,6 +167,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, PlaceLinksToTheFile)
     {
+        SKIP_WITHOUT_OBSERVERS();
         if (!hasSymbolizer_()) GTEST_SKIP() << "llvm-symbolizer not found: no file & line";
         utils::security::observer::trace::enable(true);
         const int line = __LINE__ + 1;
@@ -182,6 +186,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, ColumnsStayAlignedWithTheLinks)
     {
+        SKIP_WITHOUT_OBSERVERS();
         utils::security::observer::trace::enable(true);
         const std::unique_ptr<Traced> instance = utils::trace_test::make<Traced>();
 
@@ -202,6 +207,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, TemplateFramesOfTheLibraryAreHidden)
     {
+        SKIP_WITHOUT_OBSERVERS();
         utils::security::observer::trace::enable(true);
         const int line = __LINE__ + 1;
         const std::unique_ptr<Traced> instance = utils::trace_test::make<Traced>();
@@ -216,6 +222,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, CopyHasItsOwnTrace)
     {
+        SKIP_WITHOUT_OBSERVERS();
         utils::security::observer::trace::enable(true);
         const int created = __LINE__ + 1;
         const std::unique_ptr<Traced> original(new Traced());
@@ -232,6 +239,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, MoveKeepsTheCreationTrace)
     {
+        SKIP_WITHOUT_OBSERVERS();
         utils::security::observer::trace::enable(true);
         const int created = __LINE__ + 1;
         const std::unique_ptr<Traced> original(new Traced());
@@ -248,6 +256,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, MoveAssignmentTakesTheTraceOfTheSource)
     {
+        SKIP_WITHOUT_OBSERVERS();
         utils::security::observer::trace::enable(true);
         const int replaced = __LINE__ + 1;
         const std::unique_ptr<Traced> target(new Traced());
@@ -265,6 +274,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, DisabledKeepsTheCapturedTraces)
     {
+        SKIP_WITHOUT_OBSERVERS();
         utils::security::observer::trace::enable(true);
         const std::unique_ptr<Traced> traced(new Traced());
         utils::security::observer::trace::enable(false);
@@ -278,6 +288,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, ReusedIdHasNoOldTrace)
     {
+        SKIP_WITHOUT_OBSERVERS();
         utils::security::observer::trace::enable(true);
         std::unique_ptr<Traced> instance(new Traced());
         instance.reset(); // id given back with its trace
@@ -292,6 +303,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, ClearRemovesTheTraces)
     {
+        SKIP_WITHOUT_OBSERVERS();
         // leaked on purpose: the ids are freed by the clear, the instances can't be destroyed
         tests::tools::ScopedLeak leak;
 
@@ -310,6 +322,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, WithoutSymbolizerStillGivesAPlace)
     {
+        SKIP_WITHOUT_OBSERVERS();
         tests::tools::TempDir empty;
         tests::tools::ScopedEnv path("PATH", empty.path().string());
 
@@ -341,6 +354,7 @@ TEST_F(ObserverTraceTest, EmptyTraceHasNoLine)
 
     TEST_F(ObserverTraceTest, ReportedAtTheEndOfTheProgram)
     {
+        SKIP_WITHOUT_OBSERVERS();
         // The report runs during the static destruction
         GTEST_FLAG_SET(death_test_style, "threadsafe");
         tests::tools::ScopedEnv env("UTILS_OBSERVER_TRACE", "1");

@@ -47,11 +47,13 @@ _cold _nodiscard static const char* field(const std::string& value, std::size_t*
 }
 
 // Link / unlink of an observer of the C side (like utils::security::observer::AObserver)
-_cold static void link(utils_observer_t& observer)
+_cold static void link(_unused utils_observer_t& observer)
 {
-    utils::security::observer::instances::id_handler().allocate(observer.id, observer.safe);
-    for (std::unique_ptr<utils::security::observer::INotifier>& notifier: utils::security::observer::instances::notifiers())
-        notifier->link(observer.id, observer.instance, observer.safe);
+    #ifndef _NoObserver // disabled: never linked (id 0), the handle does nothing
+        utils::security::observer::instances::id_handler().allocate(observer.id, observer.safe);
+        for (std::unique_ptr<utils::security::observer::INotifier>& notifier: utils::security::observer::instances::notifiers())
+            notifier->link(observer.id, observer.instance, observer.safe);
+    #endif
 }
 
 _cold static void unlink(utils_observer_t& observer)
@@ -298,12 +300,18 @@ _cold _nothrow int utils_observer_trigger(void)
     });
 }
 
-_cold _nothrow void utils_observer_trace_enable(bool status)
+_cold _nothrow void utils_observer_trace_enable(_unused bool status)
 {
-    utils::security::observer::trace::enable(status);
+    #ifndef _NoObserver
+        utils::security::observer::trace::enable(status);
+    #endif
 }
 
 _cold _nodiscard _nothrow bool utils_observer_trace_enabled(void)
 {
-    return utils::security::observer::trace::enabled();
+    #ifndef _NoObserver
+        return utils::security::observer::trace::enabled();
+    #else
+        return false;
+    #endif
 }

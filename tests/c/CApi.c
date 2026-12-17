@@ -244,7 +244,11 @@ static void test_security(void)
     CHECK(strcmp(utils_string_data(decrypted), "abc") == 0);
     utils_observer_destroy(observer);
     utils_observer_trace_enable(true);
-    CHECK(utils_observer_trace_enabled());
+    #ifdef _NoObserver // observers removed: the trace stays off
+        CHECK(!utils_observer_trace_enabled());
+    #else
+        CHECK(utils_observer_trace_enabled());
+    #endif
     utils_observer_trace_enable(false);
     CHECK(!utils_observer_trace_enabled());
     utils_string_destroy(decrypted);

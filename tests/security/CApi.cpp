@@ -116,7 +116,11 @@ TEST_F(SecurityCApiTest, ObserverOfTheCSideIsReported)
     testing::internal::CaptureStderr();
     EXPECT_EQ(utils_observer_trigger(), UTILS_OK);
     report = testing::internal::GetCapturedStderr();
-    EXPECT_NE(report.find("CSideInstance"), std::string::npos);
+    #ifdef _NoObserver
+        EXPECT_EQ(report, ""); // inert handle
+    #else
+        EXPECT_NE(report.find("CSideInstance"), std::string::npos);
+    #endif
     utils_observer_destroy(observer);
     testing::internal::CaptureStderr();
     EXPECT_EQ(utils_observer_trigger(), UTILS_OK);
@@ -134,18 +138,26 @@ TEST_F(SecurityCApiTest, ObserverTraceOfTheCSide)
     utils_observer_trace_enable(false);
     EXPECT_FALSE(utils_observer_trace_enabled());
     utils_observer_trace_enable(true);
-    EXPECT_TRUE(utils_observer_trace_enabled());
+    #ifdef _NoObserver
+        EXPECT_FALSE(utils_observer_trace_enabled());
+    #else
+        EXPECT_TRUE(utils_observer_trace_enabled());
+    #endif
     utils_observer_t* observer = utils_observer_create("CSideTraced", true);
     ASSERT_NE(observer, nullptr);
     testing::internal::CaptureStderr();
     EXPECT_EQ(utils_observer_trigger(), UTILS_OK);
     report = testing::internal::GetCapturedStderr();
-    EXPECT_NE(report.find("CSideTraced"), std::string::npos);
-    #ifdef __linux__
-        EXPECT_NE(report.find("#1 "), std::string::npos) << report;
-        // The frames of the C API are not the ones of the caller
-        EXPECT_EQ(report.find("guard_fallback"), std::string::npos) << report;
-        EXPECT_EQ(report.find("utils_observer_create"), std::string::npos) << report;
+    #ifdef _NoObserver
+        EXPECT_EQ(report, "");
+    #else
+        EXPECT_NE(report.find("CSideTraced"), std::string::npos);
+        #ifdef __linux__
+            EXPECT_NE(report.find("#1 "), std::string::npos) << report;
+            // The frames of the C API are not the ones of the caller
+            EXPECT_EQ(report.find("guard_fallback"), std::string::npos) << report;
+            EXPECT_EQ(report.find("utils_observer_create"), std::string::npos) << report;
+        #endif
     #endif
     utils_observer_destroy(observer);
     utils_observer_trace_enable(status);
