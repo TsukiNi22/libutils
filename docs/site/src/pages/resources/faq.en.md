@@ -3,7 +3,7 @@ title = "FAQ"
 summary = "Answers to the usual problems: install errors, a missing package at the configuration, the defines, Windows, OK / KO, and the C API."
 section = "resources"
 order = 50
-keywords = "faq question problem error invalid hash missing package find_package windows.h _unused OK KO link stdc++ c api posix sections define"
+keywords = "faq question problem error invalid hash missing package find_package windows.h _unused OK KO link stdc++ c api posix sections define observer leak _NoObserver"
 +++
 
 The problems met most often, with their answer.
@@ -23,6 +23,10 @@ The problems met most often, with their answer.
 **`OK` / `KO` clash with my own macros.** libutils always defines `UTILS_OK` / `UTILS_KO` (used inside the library) and only defines `OK` / `KO` when they don't exist yet (`_UTILS_OK_DEFINED` / `_UTILS_KO_DEFINED` tell when it did); a warning is given when they exist with another value.
 
 **A deprecation warning about `_migration`.** The API is renamed and will be removed at the version given in the warning: move to the new name, or hide these warnings with `NO_BACKWARD_COMPATIBILITY_WARNING` ([Warnings](page:warnings)).
+
+**No leak report in my `Release` build?** The observers exist in `Debug` and `Asan` only: see [Without observers](page:security#disabled).
+
+**Undefined reference to `libutils_observer_mismatch__...`?** The program and the library don't have the same observer mode: add or remove `-D_NoObserver` as the symbol says, or link `utils::utils`.
 
 ## Windows {#windows}
 

@@ -93,6 +93,6 @@ The C API is not a second implementation: each `CApi.h` declares C functions (`e
 - Every error is an exception (`utils::exception::*Exception`) with a code of [Exception](page:exception#codes); catch `const utils::exception::IException&`. The model is on [Errors](page:errors).
 - Many methods take a `failsafe` boolean (print a warning instead of throwing) or a `safe_mode` boolean (lock, thread safe).
 - The check hooks return `std::optional<std::string>`: `std::nullopt` = valid, a string = the error message.
-- Most classes are movable but not copyable, and are tracked by an [observer](page:security#observer) (memory leak report at exit).
+- Most classes are movable but not copyable, and are tracked by an [observer](page:security#observer) (memory leak report at exit, in `Debug` and `Asan`).
 - Every class has the same API on Unix and Windows: only a call without Windows equivalent raises a `FatalException` (`UndefinedCall`).
 - The names follow one style: classes in `PascalCase`, methods in `camelCase`, tool functions in `snake_case`, members `_camelCase`, macros `UPPER_CASE`; the C API is `utils_<section>_<name>` and `C_API_<SECTION>_<NAME>`.

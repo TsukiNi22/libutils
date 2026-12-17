@@ -1,7 +1,7 @@
 +++
 title = "Avertissements"
 summary = "Activer ou désactiver les avertissements de compilation de libutils, tous ensemble, par domaine ou un par un."
-keywords = "avertissement _Warning _NoWarning DEPRECATED_WARNING BACKWARD_COMPATIBILITY_WARNING LINKER_WARNING USAGE_WARNING NO_ migration obsolète"
+keywords = "avertissement _Warning _NoWarning DEPRECATED_WARNING BACKWARD_COMPATIBILITY_WARNING LINKER_WARNING USAGE_WARNING NO_ migration obsolète MISSING_WARNING"
 +++
 
 Par défaut, tous les avertissements de la bibliothèque sont désactivés, sauf ceux qui sont forcés (un fichier header manquant, un avertissement fatal). Ils se choisissent avec des defines, avant l'include ou pour tout le projet (`add_definitions(-D_NoWarning)`).
@@ -29,6 +29,7 @@ warning disable:               NO_<warning>
 | Rétrocompatibilité | `BACKWARD_COMPATIBILITY_WARNING` | L'usage d'une API renommée / ancienne gardée pour la compatibilité (`_migration(x, y, z)`, `_legacy`) |
 | Linker | `LINKER_WARNING` | Les dépendances nécessaires au link, comme `-lssl -lcrypto` pour le chiffrement |
 | Usage | `USAGE_WARNING` | Les choses à utiliser avec précaution (promesses nécessaires pour les choses personnalisées...) |
+| Manquant | `MISSING_WARNING` | Quelque chose de retiré du build : les observers |
 
 ## Un par un {#individual}
 
@@ -39,6 +40,7 @@ warning disable:               NO_<warning>
 | AES Key | Linker | `AESKEY_LINKER_WARNING` |
 | Fatal Exception | Usage | `FATALEXCEPTION_USAGE_WARNING` |
 | EETP Parser | Usage | `EETPPARSER_USAGE_WARNING` |
+| Observer | Manquant | `OBSERVER_MISSING_WARNING` |
 
 ## Attributs {#attributes}
 

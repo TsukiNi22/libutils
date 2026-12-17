@@ -1,7 +1,7 @@
 +++
 title = "FAQ"
 summary = "Les réponses aux problèmes courants : erreurs d'installation, un paquet manquant à la configuration, les defines, Windows, OK / KO, et l'API C."
-keywords = "faq question problème erreur invalid hash paquet manquant find_package windows.h _unused OK KO link stdc++ api c posix sections define"
+keywords = "faq question problème erreur invalid hash paquet manquant find_package windows.h _unused OK KO link stdc++ api c posix sections define observer leak _NoObserver"
 +++
 
 Les problèmes les plus fréquents, avec leur réponse.
@@ -21,6 +21,10 @@ Les problèmes les plus fréquents, avec leur réponse.
 **`OK` / `KO` entrent-ils en conflit avec mes propres macros ?** libutils définit toujours `UTILS_OK` / `UTILS_KO` (utilisées dans la bibliothèque) et ne définit `OK` / `KO` que s'ils n'existent pas encore (`_UTILS_OK_DEFINED` / `_UTILS_KO_DEFINED` indiquent quand elle l'a fait) ; un avertissement est émis quand ils existent avec une autre valeur.
 
 **Pourquoi un avertissement d'obsolescence sur `_migration` ?** L'API est renommée et sera supprimée à la version donnée dans l'avertissement : passez au nouveau nom, ou masquez ces avertissements avec `NO_BACKWARD_COMPATIBILITY_WARNING` ([Avertissements](page:warnings)).
+
+**Pourquoi aucun rapport de fuite dans mon build `Release` ?** Les observers n'existent qu'en `Debug` et `Asan` : voir [Sans observers](page:security#disabled).
+
+**Référence indéfinie vers `libutils_observer_mismatch__...` ?** Le programme et la bibliothèque n'ont pas le même mode d'observers : ajoutez ou retirez `-D_NoObserver` selon le symbole, ou liez `utils::utils`.
 
 ## Windows {#windows}
 

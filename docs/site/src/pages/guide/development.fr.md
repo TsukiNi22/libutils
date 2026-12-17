@@ -1,7 +1,7 @@
 +++
 title = "Build, tests et hooks"
 summary = "Compiler les trois bibliothèques et les paquets, lancer les tests unitaires (C++ et C pur), et activer le hook pre-commit xstyle."
-keywords = "build cmake Debug Asan Optimized release package_release tests unitaires gtest ctest BUILD_TESTS test api c pre-commit hook xstyle site de documentation"
+keywords = "build cmake Debug Asan Optimized release package_release tests unitaires gtest ctest BUILD_TESTS test api c pre-commit hook xstyle site de documentation UTILS_OBSERVER"
 +++
 
 Pour travailler sur libutils elle-même : les types de build et les cibles, les tests et le hook pre-commit. La CI qui les lance est sur [CI / CD](page:ci-cd).
@@ -15,6 +15,7 @@ Pour travailler sur libutils elle-même : les types de build et les cibles, les 
 | `cmake --build build --target package_release` | Tous les paquets RPM / DEB / Arch (`.pkg.tar.zst`, avec `bsdtar`) |
 | `make debug` / `asan` / `optimized` / `tests` / `release` / `package` / `install` | Les mêmes commandes depuis le `Makefile` (build dans `build/`, `make tests` = Debug + `ctest`) |
 | `-DCMAKE_TOOLCHAIN_FILE=...` | Le build Windows avec `cmake/toolchain/mingw-w64.cmake` ([Windows](page:windows)) |
+| `-DUTILS_OBSERVER=AUTO\|ON\|OFF` | Observers en `Debug` et `Asan` seulement (défaut), dans tous les types de build, ou dans aucun ([Sans observers](page:security#disabled)) |
 
 Les codes d'exception de `cmake/config/exceptions/**/*.json` sont transformés en `generated_internal_exception_header.hpp` au build, et `utils/version.hpp` / `utils/version.h` sont écrits dans `build/generated/`.
 

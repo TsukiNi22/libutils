@@ -21,6 +21,9 @@ La bibliothèque liée suit le `CMAKE_BUILD_TYPE` de votre projet :
 | `Asan` | `libutils_asan.a` (compilez aussi votre projet avec `-fsanitize=address`) | `libutils-as` | aucun (pas d'AddressSanitizer avec MinGW, utilisez `Debug`) |
 | tout autre | `libutils.a` (optimisée) | `libutils-op` (dans `libutils`) | `mingw64-libutils-op` (dans `mingw64-libutils`) |
 
+> [!IMPORTANT]
+> `libutils.a` n'a aucun observer : `utils::utils` définit `_NoObserver`. Un programme C++ lié sans CMake demande `-D_NoObserver` ([Sans observers](page:security#disabled)).
+
 Un paquet manquant arrête la configuration avec le nom du paquet à installer (mêmes noms pour RPM, DEB et Arch). Le même code CMake fonctionne pour Windows : voir [Windows](page:windows#your-project).
 
 ## Inclusion {#include}

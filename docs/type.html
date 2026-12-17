@@ -10,7 +10,7 @@
 <a class="skip-link" href="#main" data-i18n>Skip to the content</a>
 <header class="topbar">
   <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Open the navigation" data-i18n-aria-label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true"><!-- default logo: replace with the project logo (inline SVG, currentColor) --><rect x="4" y="4" width="18" height="22" rx="3" fill="currentColor" opacity=".35"/><rect x="9" y="7" width="18" height="22" rx="3" fill="currentColor"/><path d="M13 14h10M13 18h10M13 22h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg><span class="repo-name">libutils</span><span class="ver repo-version">v5.2.1-pre</span></a>
+  <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true"><!-- default logo: replace with the project logo (inline SVG, currentColor) --><rect x="4" y="4" width="18" height="22" rx="3" fill="currentColor" opacity=".35"/><rect x="9" y="7" width="18" height="22" rx="3" fill="currentColor"/><path d="M13 14h10M13 18h10M13 22h6" stroke="var(--surface)" stroke-width="2" stroke-linecap="round"/></svg><span class="repo-name">libutils</span><span class="ver repo-version">v5.3.0-pre</span></a>
   <nav class="tabs" aria-label="Pages" hidden></nav>
   <span class="spacer"></span>
   <div class="top-actions">
@@ -139,7 +139,7 @@ class Freezable: private utils::security::observer::Observer&lt;"Freezable"&gt; 
     Freezable(const bool frozen = false);
     Freezable(const Freezable&amp; other);
     Freezable(Freezable&amp;&amp; other);
-    ~Freezable() = default;
+    virtual ~Freezable() = default;
 };</code></pre><h3 id="h-type-worker-hpp"><code>utils/type/Worker.hpp</code></h3><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::type
 class Worker: private utils::security::observer::Observer&lt;"Worker"&gt; {
     void setWorkingStatus(const bool status);
@@ -150,7 +150,7 @@ class Worker: private utils::security::observer::Observer&lt;"Worker"&gt; {
     Worker() = default;
     Worker(const Worker&amp; other);
     Worker(Worker&amp;&amp; other);
-    ~Worker() = default;
+    virtual ~Worker() = default;
 };</code></pre><h3 id="h-type-blt-bidirectionallookuptable-t-t-hpp"><code>utils/type/blt/BidirectionalLookupTable_t-t.hpp</code></h3><p>Class used for a bidirectional lookup table</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::type
 template&lt; typename L, typename R, typename HashL = std::hash&lt;L&gt;, typename HashR = std::hash&lt;R&gt;, typename EqualL = std::equal_to&lt;L&gt;, typename EqualR = std::equal_to&lt;R&gt; &gt; class BidirectionalLookupTable: public utils::type::Freezable, private utils::security::observer::Observer&lt;"BidirectionalLookupTable"&gt; {
     void clear(void);
@@ -167,7 +167,7 @@ template&lt; typename L, typename R, typename HashL = std::hash&lt;L&gt;, typena
     const L&amp; operator[](const R&amp; right) const;
     BidirectionalLookupTable() = default;
     BidirectionalLookupTable(BidirectionalLookupTable&amp;&amp; other) = default;
-    ~BidirectionalLookupTable() = default;
+    virtual ~BidirectionalLookupTable() = default;
 };</code></pre><h3 id="h-type-blt-bidirectionallookuptable-t-hpp"><code>utils/type/blt/BidirectionalLookupTable_t.hpp</code></h3><p>Class used for a bidirectional lookup table specialized for one type</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">#define BLT_TYPE(T) T, T, std::hash&lt;T&gt;, std::hash&lt;T&gt;, std::equal_to&lt;T&gt;, std::equal_to&lt;T&gt;
 
 // namespace utils::type
@@ -181,7 +181,7 @@ template&lt; typename T, typename Hash, typename Equal &gt; class BidirectionalL
     const T&amp; operator[](const T&amp; element) const;
     BidirectionalLookupTable() = default;
     BidirectionalLookupTable(BidirectionalLookupTable&amp;&amp; other) = default;
-    ~BidirectionalLookupTable() = default;
+    virtual ~BidirectionalLookupTable() = default;
 };</code></pre><h3 id="h-type-matrix-matrix-hpp"><code>utils/type/matrix/Matrix.hpp</code></h3><p>Matrix that contains x * y value of undefined type x -&gt; row &amp; y -&gt; column (_matrix[x][y])</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::type
 template&lt;typename T&gt; class Matrix: private utils::security::observer::Observer&lt;"Matrix"&gt; {
     template&lt;typename It&gt; void set(It begin, It end, const std::size_t x = 0, const std::size_t y = 0) requires std::input_iterator&lt;It&gt; &amp;&amp; std::same_as&lt;std::iter_value_t&lt;It&gt;, T&gt;; // fill row by row from (x, y)
@@ -598,7 +598,7 @@ class Freezable: private utils::security::observer::Observer&lt;"Freezable"&gt; 
     Freezable(const bool frozen = false);
     Freezable(const Freezable&amp; other);
     Freezable(Freezable&amp;&amp; other);
-    ~Freezable() = default;
+    virtual ~Freezable() = default;
 };</code></pre><h3 id="h-type-worker-hpp"><code>utils/type/Worker.hpp</code></h3><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::type
 class Worker: private utils::security::observer::Observer&lt;"Worker"&gt; {
     void setWorkingStatus(const bool status);
@@ -609,7 +609,7 @@ class Worker: private utils::security::observer::Observer&lt;"Worker"&gt; {
     Worker() = default;
     Worker(const Worker&amp; other);
     Worker(Worker&amp;&amp; other);
-    ~Worker() = default;
+    virtual ~Worker() = default;
 };</code></pre><h3 id="h-type-blt-bidirectionallookuptable-t-t-hpp"><code>utils/type/blt/BidirectionalLookupTable_t-t.hpp</code></h3><p>Class used for a bidirectional lookup table</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::type
 template&lt; typename L, typename R, typename HashL = std::hash&lt;L&gt;, typename HashR = std::hash&lt;R&gt;, typename EqualL = std::equal_to&lt;L&gt;, typename EqualR = std::equal_to&lt;R&gt; &gt; class BidirectionalLookupTable: public utils::type::Freezable, private utils::security::observer::Observer&lt;"BidirectionalLookupTable"&gt; {
     void clear(void);
@@ -626,7 +626,7 @@ template&lt; typename L, typename R, typename HashL = std::hash&lt;L&gt;, typena
     const L&amp; operator[](const R&amp; right) const;
     BidirectionalLookupTable() = default;
     BidirectionalLookupTable(BidirectionalLookupTable&amp;&amp; other) = default;
-    ~BidirectionalLookupTable() = default;
+    virtual ~BidirectionalLookupTable() = default;
 };</code></pre><h3 id="h-type-blt-bidirectionallookuptable-t-hpp"><code>utils/type/blt/BidirectionalLookupTable_t.hpp</code></h3><p>Class used for a bidirectional lookup table specialized for one type</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">#define BLT_TYPE(T) T, T, std::hash&lt;T&gt;, std::hash&lt;T&gt;, std::equal_to&lt;T&gt;, std::equal_to&lt;T&gt;
 
 // namespace utils::type
@@ -640,7 +640,7 @@ template&lt; typename T, typename Hash, typename Equal &gt; class BidirectionalL
     const T&amp; operator[](const T&amp; element) const;
     BidirectionalLookupTable() = default;
     BidirectionalLookupTable(BidirectionalLookupTable&amp;&amp; other) = default;
-    ~BidirectionalLookupTable() = default;
+    virtual ~BidirectionalLookupTable() = default;
 };</code></pre><h3 id="h-type-matrix-matrix-hpp"><code>utils/type/matrix/Matrix.hpp</code></h3><p>Matrix that contains x * y value of undefined type x -&gt; row &amp; y -&gt; column (_matrix[x][y])</p><pre tabindex="0" role="region" aria-label="Code (cpp)"><code class="language-cpp">// namespace utils::type
 template&lt;typename T&gt; class Matrix: private utils::security::observer::Observer&lt;"Matrix"&gt; {
     template&lt;typename It&gt; void set(It begin, It end, const std::size_t x = 0, const std::size_t y = 0) requires std::input_iterator&lt;It&gt; &amp;&amp; std::same_as&lt;std::iter_value_t&lt;It&gt;, T&gt;; // fill row by row from (x, y)
@@ -1376,7 +1376,7 @@ C_API_BLT_SAME_DECL(size_size, size_t)
 C_API_BLT_SAME_DECL(i64_i64, int64_t)
 C_API_INT_TYPES(C_API_BLT_STR_INT_DECL)</code></pre></div></section><nav class="pager"><a href="system.html"><span data-i18n>Previous</span><span data-lang="en">System</span><span data-lang="fr">System</span></a><a class="next" href="iomanip.html"><span data-i18n>Next</span><span data-lang="en">IOManip</span><span data-lang="fr">IOManip</span></a></nav></main>
 </div>
-<footer class="site">libutils v5.2.1-pre · 793d081 · docs</footer>
+<footer class="site">libutils v5.3.0-pre · 3dc77e0 · docs</footer>
 <script src="site.js"></script>
 <script src="search-index.js" defer></script>
 </body>

@@ -1,7 +1,7 @@
 +++
 title = "Security"
 summary = "Chiffrement (AES-256-GCM, RSA OAEP, la clé RSA commune) et observers qui suivent les instances et signalent les fuites mémoire à la sortie."
-keywords = "trace UTILS_OBSERVER_TRACE llvm-symbolizer sécurité chiffrement aes rsa clé chiffrer déchiffrer iv tag CommonRSAKey observer notifier fuite mémoire MemoryLeakNotifier utils_aes_key utils_rsa_key utils_observer"
+keywords = "trace UTILS_OBSERVER_TRACE llvm-symbolizer sécurité chiffrement aes rsa clé chiffrer déchiffrer iv tag CommonRSAKey observer notifier fuite mémoire MemoryLeakNotifier utils_aes_key utils_rsa_key utils_observer _NoObserver UTILS_OBSERVER"
 +++
 
 | Define | Groupe | Namespace | Headers |
@@ -78,6 +78,9 @@ Une `RSAKey` chargée depuis des fichiers partagés par les deux côtés (utilis
 
 La plupart des classes de la bibliothèque héritent de `Observer<"Name">` : chaque instance enregistre un id dans un handler global, et le **notifier de fuites mémoire** signale les instances encore en vie à la fin du programme.
 
+> [!IMPORTANT]
+> Builds `Debug` et `Asan` seulement : voir [Sans observers](#disabled).
+
 | Classe | Description |
 |---|---|
 | `Observer<"Name">` | Suit les instances d'une classe (thread safe) |
@@ -109,6 +112,35 @@ int main(void)
     return 0;
 }
 ```
+
+### Sans observers {#disabled}
+
+Les observers n'existent qu'en `Debug` et `Asan` : la bibliothèque optimisée (`libutils-op`, `mingw64-libutils-op`) est compilée avec `_NoObserver`.
+
+| `-DUTILS_OBSERVER=` (build depuis les sources) | Observers |
+|---|---|
+| `AUTO` (défaut) | En `Debug` et `Asan` |
+| `ON` | Dans tous les types de build |
+| `OFF` | Dans aucun |
+
+Avec `_NoObserver` :
+
+- `Observer` et `UnsafeObserver` sont des classes vides : pas d'id, pas d'enregistrement, pas de rapport, pas de trace.
+- Les notifiers et les fonctions `trace` restent appelables et ne signalent rien.
+- Les fonctions C ne font rien : `utils_observer_create` donne un handle inerte (`NULL` seulement sur une vraie erreur), `utils_observer_trigger` renvoie `UTILS_OK`, `utils_observer_trace_enabled` renvoie `false`.
+
+`utils::utils` donne le define à votre code. Un programme C++ lié à la main à `libutils.a` demande `-D_NoObserver` ; une différence avec la bibliothèque arrête l'édition de liens :
+
+```text
+undefined reference to `libutils_observer_mismatch__library_built_without_observers__add_D_NoObserver'
+```
+
+Dans l'autre sens, le symbole nommé est `..._built_with_observers__remove_D_NoObserver`. Un programme C n'a besoin d'aucun define. L'avertissement `OBSERVER_MISSING_WARNING` ([Avertissements](page:warnings)) signale que les observers sont désactivés.
+
+Les classes observées sont plus petites sans observers (`Vector2<int>` : 40 octets, 16 sans). Les classes faites pour être héritées gardent un destructeur `virtual` dans les deux modes.
+
+> [!WARNING]
+> `Cli`, `Setting` et `Matrix` ne sont pas polymorphes sans observers : ne détruisez jamais une classe qui en dérive à travers sa base.
 
 ### Trace de création {#trace}
 
