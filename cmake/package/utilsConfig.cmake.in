@@ -44,4 +44,21 @@ endif()
 
 # Load and check tools
 include("${CMAKE_CURRENT_LIST_DIR}/utilsTargets.cmake")
+
+# Every configuration but Debug & Asan uses the Optimized library (CMake would take the first one installed)
+# The _NoObserver define follows the library used, a mapping already set by the project is kept
+set(_utils_configs Release RelWithDebInfo MinSizeRel NoConfig ${CMAKE_BUILD_TYPE} ${CMAKE_CONFIGURATION_TYPES})
+foreach(_utils_config IN LISTS _utils_configs)
+    string(TOUPPER "${_utils_config}" _utils_config)
+    if(NOT _utils_config MATCHES "^(DEBUG|ASAN|OPTIMIZED)$")
+        get_target_property(_utils_mapped utils::utils MAP_IMPORTED_CONFIG_${_utils_config})
+        if(NOT _utils_mapped)
+            # NoConfig: library installed by a build without build type
+            set_property(TARGET utils::utils PROPERTY MAP_IMPORTED_CONFIG_${_utils_config} Optimized NoConfig)
+        endif()
+    endif()
+endforeach()
+# Without build type, the link reads the NOCONFIG mapping and $<CONFIG> the one with an empty name
+get_target_property(_utils_mapped utils::utils MAP_IMPORTED_CONFIG_NOCONFIG)
+set_property(TARGET utils::utils PROPERTY MAP_IMPORTED_CONFIG_ ${_utils_mapped})
 check_required_components(utils)
