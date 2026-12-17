@@ -63,8 +63,12 @@ TEST_P(MemoryLeasNotifierTest, DetectsLeak) {
     notifier->clear(true);
 
     std::string output = testing::internal::GetCapturedStderr();
-    static const std::regex originRegex(R"(\(origin: [^)]*\))");
-    ASSERT_EQ(std::regex_replace(output, originRegex, "(origin: X)"), testCase.expectedOutput);
+    #ifdef _NoObserver
+        EXPECT_EQ(output, ""); // nothing observed: no leak reported
+    #else
+        static const std::regex originRegex(R"(\(origin: [^)]*\))");
+        ASSERT_EQ(std::regex_replace(output, originRegex, "(origin: X)"), testCase.expectedOutput);
+    #endif
 }
 
 // local to this test file
@@ -72,8 +76,8 @@ namespace {
 class SimpleClass: private utils::security::observer::UnsafeObserver<"SimpleClass"> {};
 class SubClass: private utils::security::observer::Observer<"SubClass"> {
     private:
-        SimpleClass _class1;
-        SimpleClass _class2;
+        _unused SimpleClass _class1;
+        _unused SimpleClass _class2;
 };
 } // namespace
 

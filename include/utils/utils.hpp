@@ -1,6 +1,6 @@
 /**************************************************************\
 Edition:
-##  @date 19/10/2026 by @author Tsukini
+##  @date 16/12/2026 by @author Tsukini
 
 File Name:
 ##  @file utils.hpp
@@ -61,8 +61,9 @@ File Description:
 #ifdef _Warning
     #define DEPRECATED_WARNING // _deprecated(...)
     #define BACKWARD_COMPATIBILITY_WARNING // Things that still here but soon will potentialy be removed (only keep for backward compatibility)
-    #define LINKER_WARNING // Linker requirement
-    #define USAGE_WARNING // Things that should be used carfully
+    #define LINKER_WARNING  // Linker requirement
+    #define USAGE_WARNING   // Things that should be used carfully
+    #define MISSING_WARNING // Removed thing that could be missing for some usage or other
     //#warning "All warnings from 'utils/utils.hpp' are disable"
 #endif
 
@@ -77,12 +78,17 @@ File Description:
     #define EETPPARSER_USAGE_WARNING
 #endif
 
+#ifdef MISSING_WARNING
+    #define OBSERVER_MISSING_WARNING
+#endif
+
 /* Desactivate all automatic warning & _deprecated message */
 #ifdef _NoWarning
     #define NO_DEPRECATED_WARNING // _deprecated(...)
     #define NO_BACKWARD_COMPATIBILITY_WARNING // Things that still here but soon will potentialy be removed (only keep for backward compatibility)
-    #define NO_LINKER_WARNING // Linker requirement
-    #define NO_USAGE_WARNING // Things that should be used carfully
+    #define NO_LINKER_WARNING  // Linker requirement
+    #define NO_USAGE_WARNING   // Things that should be used carfully
+    #define NO_MISSING_WARNING // Removed thing that could be missing for some usage or other
     //#warning "All warnings from 'utils/utils.hpp' are disable"
 #endif
 
@@ -95,6 +101,10 @@ File Description:
 #ifdef NO_USAGE_WARNING
     #define NO_FATALEXCEPTION_USAGE_WARNING
     #define NO_EETPPARSER_USAGE_WARNING
+#endif
+
+#ifdef NO_MISSING_WARNING
+    #define NO_OBSERVER_MISSING_WARNING
 #endif
 
 /* default: if nothing is defined - include everything */
@@ -390,6 +400,7 @@ File Description:
 /* Security - Observer */
 #ifdef _Observer
     // -> Memory leak observers, their notifiers & creation trace (UTILS_OBSERVER_TRACE=1)
+    // -> _NoObserver (default outside Debug & Asan): the observers are empty, nothing is reported
     #include "security/observer/MemoryLeakNotifier.hpp"   // utils::security::observer::MemoryLeakNotifier, INotifier, ANotifier
     #include "security/observer/UnsafeObserver.hpp"       // utils::security::observer::UnsafeObserver<"name">
     #include "security/observer/Instances.hpp"            // utils::security::observer::instances::id_handler, notifiers

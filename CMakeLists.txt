@@ -12,6 +12,11 @@ option(UTILS_DEV_PACKAGE "Build development package only" OFF)
 option(UTILS_PACKAGE "Build global package" OFF)
 option(UTILS_STABLE_RELEASE "Channel as stable release" OFF)
 option(BUILD_TESTS "Build unit tests" OFF)
+set(UTILS_OBSERVER "AUTO" CACHE STRING "Observers (memory leak report): AUTO (Debug & Asan only) | ON | OFF")
+set_property(CACHE UTILS_OBSERVER PROPERTY STRINGS AUTO ON OFF)
+if(NOT UTILS_OBSERVER MATCHES "^(AUTO|ON|OFF)$")
+    message(FATAL_ERROR "UTILS_OBSERVER must be AUTO, ON or OFF, not '${UTILS_OBSERVER}'")
+endif()
 
 # =========================
 # Compilateur & Standard
@@ -128,6 +133,7 @@ set(SRC
     src/utils/security/observer/ANotifier.cpp
     src/utils/security/observer/MemoryLeakNotifier.cpp
     src/utils/security/observer/Trace.cpp
+    src/utils/security/observer/ObserverMode.cpp
 
     ## Security (C API)
     src/utils/security/CApi.cpp
@@ -277,6 +283,13 @@ configure_file(
 set_target_properties(${TARGET} PROPERTIES
     OUTPUT_NAME "utils$<$<CONFIG:Debug>:_debug>$<$<CONFIG:Asan>:_asan>"
 )
+
+# Observers removed by _NoObserver: PUBLIC, the code that includes the headers must match the library (link error else)
+if(UTILS_OBSERVER STREQUAL "AUTO")
+    target_compile_definitions(${TARGET} PUBLIC $<$<NOT:$<CONFIG:Debug,Asan>>:_NoObserver>)
+elseif(UTILS_OBSERVER STREQUAL "OFF")
+    target_compile_definitions(${TARGET} PUBLIC _NoObserver)
+endif()
 
 if(WIN32)
     # MinGW: no AddressSanitizer (Asan = Debug), no PLT (not ELF)

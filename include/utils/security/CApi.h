@@ -93,6 +93,8 @@ _nodiscard _nothrow bool utils_rsa_key_has_set_overload(const utils_rsa_key_t* k
 _nodiscard _nothrow bool utils_rsa_key_has_get_overload(const utils_rsa_key_t* key);
 
 /* observers (an observer not destroyed is reported as a leak by the memory leak notifier, safe_mode: thread safe) */
+/* library built without observers (_NoObserver, default outside Debug & Asan): the same program runs, the handle is */
+/* inert (NULL only on a real error), trigger returns UTILS_OK and reports nothing, the trace stays off */
 _nodiscard _nothrow _null_terminated_string_arg(1) utils_observer_t* utils_observer_create(const char* instance, bool safe_mode); // linked to the notifiers, NULL on error
 _nothrow void utils_observer_destroy(utils_observer_t* observer); // NULL: nothing (unlinked)
 _nodiscard _nothrow int utils_observer_trigger(void); // force every notifier to check its status now (memory leak: report the instances still linked)
