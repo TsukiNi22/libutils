@@ -1,4 +1,4 @@
-Copyright (c) 2026 Tsukini
+Copyright (c) 2026 TsukiNi
 
 The content of this folder (`c2dmp-hsm/` and `sos/`) is synced from the repositories
 https://github.com/TsukiNi22/c2dmp-hsm and https://github.com/TsukiNi22/s.o.s.
@@ -8,7 +8,7 @@ Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
 (CC BY-NC-SA 4.0), reproduced below.
 
 Commercial use, of this work or of any adapted work, is not allowed without a separate
-agreement with the author. For commercial licensing, contact Tsukini on GitHub:
+agreement with the author. For commercial licensing, contact TsukiNi on GitHub:
 https://github.com/TsukiNi22
 
 ---

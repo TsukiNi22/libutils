@@ -12,7 +12,7 @@ The components below keep their own license.
 
 ## c2dmp-hsm and s.o.s
 
-Copyright (c) 2026 Tsukini.
+Copyright (c) 2026 TsukiNi.
 Licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
 Full text: [include/utils/algorithms/LICENSE.md](include/utils/algorithms/LICENSE.md), <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
 Commercial use requires a separate agreement with the author (<https://github.com/TsukiNi22>).
